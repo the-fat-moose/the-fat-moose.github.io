@@ -1429,3 +1429,221 @@ body {
         font-size: 1rem;
     }
 }
+
+/* ==========================================================
+   19. CONTACT CALL TO ACTION SECTION
+   ========================================================== */
+
+/* Establishes consistent vertical spacing and separates
+   the contact section from the professional introduction. */
+.contact-section {
+    padding-block: var(--spacing-4xl);
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ----------------------------------------------------------
+   CONTACT PANEL
+   ---------------------------------------------------------- */
+
+/* Creates a centered, visually distinct panel containing
+   professional contact information and navigation links. */
+.contact-panel {
+
+    /* Arranges all contact elements vertically. */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+
+    /* Maintains consistency with existing card styling. */
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    /* Provides generous vertical and horizontal spacing. */
+    padding: var(--spacing-3xl) var(--spacing-xl);
+
+    /* Centers text within the contact panel. */
+    text-align: center;
+}
+
+
+/* ----------------------------------------------------------
+   CONTACT INFORMATION
+   ---------------------------------------------------------- */
+
+/* Styles the professional availability statement.
+
+   The maximum width prevents the paragraph from
+   stretching across the entire contact panel. */
+.contact-description {
+    font-size: 1.0625rem;
+    color: var(--color-text-secondary);
+    max-width: 65ch;
+}
+
+/* Styles supplementary geographic information. */
+.contact-location {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* ----------------------------------------------------------
+   CONTACT ACTIONS
+   ---------------------------------------------------------- */
+
+/* Arranges contact buttons horizontally and centers
+   them within the available panel width. */
+.contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE CONTACT SECTION
+   ---------------------------------------------------------- */
+
+/* Adjusts the contact panel for smaller displays. */
+@media (max-width: 768px) {
+
+    /* Reduces vertical section spacing. */
+    .contact-section {
+        padding-block: var(--spacing-3xl);
+    }
+
+    /* Reduces internal panel spacing. */
+    .contact-panel {
+        padding: var(--spacing-2xl) var(--spacing-lg);
+        gap: var(--spacing-md);
+    }
+
+    /* Maintains comfortable paragraph sizing on mobile. */
+    .contact-description {
+        font-size: 1rem;
+    }
+}
+
+/* Stacks contact buttons on particularly narrow displays. */
+@media (max-width: 480px) {
+
+    .contact-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    /* Gives both contact buttons equal widths. */
+    .contact-actions .button {
+        width: 100%;
+    }
+}
+
+/* ==========================================================
+   20. EMAIL COPY FUNCTIONALITY
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   EMAIL ADDRESS CONTAINER
+   ---------------------------------------------------------- */
+
+/* Arranges the visible email address and copy button
+   horizontally beneath the primary contact buttons. */
+.contact-email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+/* Allows long email addresses to wrap on narrow screens. */
+#contact-email-address {
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------
+   COPY EMAIL BUTTON
+   ---------------------------------------------------------- */
+
+/* Defines a smaller button variant for supplementary
+   actions that should not compete with primary buttons. */
+.copy-button {
+    background-color: var(--color-surface-elevated);
+    color: var(--color-text-secondary);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    padding: var(--spacing-sm) var(--spacing-md);
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+
+    /* Displays a pointer cursor over the interactive button. */
+    cursor: pointer;
+
+    /* Smoothly animates changes to visual properties. */
+    transition:
+        background-color var(--transition-duration) ease,
+        border-color var(--transition-duration) ease,
+        color var(--transition-duration) ease;
+}
+
+/* Highlights the copy button when hovered over. */
+.copy-button:hover {
+    background-color: var(--color-surface);
+    border-color: var(--color-primary);
+    color: var(--color-primary-hover);
+}
+
+/* Provides visual feedback after a successful copy.
+
+   JavaScript temporarily adds this class to the button. */
+.copy-button.copied {
+    border-color: var(--color-primary);
+    color: var(--color-primary-hover);
+}
+
+/* ----------------------------------------------------------
+   CLIPBOARD STATUS MESSAGE
+   ---------------------------------------------------------- */
+
+/* Displays supplementary clipboard feedback. */
+.copy-status {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+}
+
+/* Removes unnecessary spacing when no status message exists. */
+.copy-status:empty {
+    margin-top: calc(-1 * var(--spacing-lg));
+}
+
+
+/* ----------------------------------------------------------
+   RESPONSIVE EMAIL CONTAINER
+   ---------------------------------------------------------- */
+
+/* Stacks the email address and copy button on narrow screens. */
+@media (max-width: 480px) {
+
+    .contact-email {
+        flex-direction: column;
+    }
+
+    .copy-status:empty {
+        margin-top: calc(-1 * var(--spacing-md));
+    }
+}

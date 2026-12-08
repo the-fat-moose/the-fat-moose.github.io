@@ -595,8 +595,93 @@
 
         </section>
 
-        <!-- Additional homepage sections will be added here
-            as development progresses. -->
+        <!-- ======================================================
+            CONTACT CALL TO ACTION SECTION
+            ====================================================== -->
+
+        <!-- Encourages visitors to initiate professional contact
+            and communicates availability for career opportunities. -->
+        <section class="contact-section" aria-labelledby="contact-title">
+
+            <div class="container">
+
+                <!-- Creates a visually distinct contact panel
+                    at the conclusion of the homepage. -->
+                <div class="contact-panel">
+
+                    <!-- Reuses the shared section label styling. -->
+                    <p class="section-label">Get in Touch</p>
+
+                    <!-- Primary heading of the contact section. -->
+                    <h2 id="contact-title">
+                        Let's Connect<span class="text-accent">.</span>
+                    </h2>
+
+                    <!-- Communicates current professional interests
+                        and availability for employment opportunities. -->
+                    <p class="contact-description">
+                        I'm currently seeking opportunities in game development
+                        and software engineering. I'm open to connecting with
+                        recruiters, development teams, and fellow developers.
+                    </p>
+
+                    <!-- Provides general geographic information
+                        and communicates relocation flexibility. -->
+                    <p class="contact-location">
+                        Based in North Carolina &middot; Open to relocation
+                    </p>
+
+                    <!-- Groups the primary contact methods. -->
+                    <div class="contact-actions">
+
+                        <!-- Opens the visitor's default email application. -->
+                        <a href="mailto:shelby.leggott@gmail.com" class="button button-primary">
+                            Contact Me
+                        </a>
+
+                        <!-- Opens the professional LinkedIn profile
+                            in a separate browser tab. -->
+                        <a href="https://www.linkedin.com/in/shelby-leggott/" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+                            Connect on LinkedIn
+                        </a>
+
+                    </div>
+
+
+                    <!-- Provides an alternative contact method for visitors
+                        without a configured default email application. -->
+                    <div class="contact-email">
+
+                        <!-- Displays the email address as selectable text.
+
+                            JavaScript uses the unique ID to retrieve the
+                            email address when the copy button is clicked. -->
+                        <span id="contact-email-address">
+                            shelby.leggott@gmail.com
+                        </span>
+
+                        <!-- The button element performs an action rather than
+                            navigating to another webpage.
+
+                            type="button" prevents unintended form submission
+                            if this element is ever placed inside a form. -->
+                        <button type="button" id="copy-email-button" class="copy-button">
+                            Copy Email
+                        </button>
+
+                    </div>
+
+                    <!-- Announces clipboard operation results to visitors.
+
+                        aria-live="polite" allows screen readers to announce
+                        changes without interrupting their current activity. -->
+                    <p id="copy-email-status" class="copy-status" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+
+        </section>
 
     </main>
 
@@ -659,7 +744,7 @@
 
                         <!-- Professional LinkedIn profile. -->
                         <li>
-                            <a href="LINKEDIN_URL" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                            <a href="https://www.linkedin.com/in/shelby-leggott/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         </li>
 
                         <!-- Professional YouTube channel. -->
@@ -669,14 +754,14 @@
 
                         <!-- itch.io game development profile. -->
                         <li>
-                            <a href="ITCH_IO_URL" target="_blank" rel="noopener noreferrer">itch.io</a>
+                            <a href="https://slleggott.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
                         </li>
 
                         <!-- The mailto protocol opens the visitor's
                              default email application with the
                              recipient address already populated. -->
                         <li>
-                            <a href="mailto:YOUR_EMAIL_ADDRESS">Email</a>
+                            <a href="shelby.leggott@gmail.com">Email</a>
                         </li>
 
                     </ul>
