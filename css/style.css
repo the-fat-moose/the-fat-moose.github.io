@@ -1297,3 +1297,135 @@ body {
         padding: var(--spacing-lg);
     }
 }
+
+/* ==========================================================
+   18. PROFESSIONAL INTRODUCTION SECTION
+   ========================================================== */
+
+/* Establishes consistent vertical spacing and separates
+   the introduction from the technical skills section. */
+.about-section {
+    padding-block: var(--spacing-4xl);
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ----------------------------------------------------------
+   ABOUT SECTION GRID
+   ---------------------------------------------------------- */
+
+/* Creates two columns for the introduction and highlights.
+
+   The 3fr and 2fr values divide the available space into
+   five fractions, giving the introduction approximately
+   60% of the width and the highlights approximately 40%. */
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: var(--spacing-2xl);
+}
+
+
+/* ----------------------------------------------------------
+   PROFESSIONAL INTRODUCTION
+   ---------------------------------------------------------- */
+
+/* Arranges introductory paragraphs and the navigation
+   button vertically with consistent spacing. */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+}
+
+/* Styles the introductory paragraphs.
+
+   The descendant selector targets paragraph elements
+   contained within the about-content element. */
+.about-content p {
+    font-size: 1.0625rem;
+    color: var(--color-text-secondary);
+    max-width: 65ch;
+}
+
+/* Provides additional separation between the
+   introductory paragraphs and navigation button. */
+.about-content .button {
+    margin-top: var(--spacing-sm);
+}
+
+/* ----------------------------------------------------------
+   PROFESSIONAL HIGHLIGHTS
+   ---------------------------------------------------------- */
+
+/* Arranges the educational and professional
+   highlight cards vertically. */
+.about-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Defines the shared appearance of each highlight card. */
+.highlight-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    padding: var(--spacing-lg);
+}
+
+/* Identifies the category associated with each highlight. */
+.highlight-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-primary-hover);
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Styles the primary educational or professional achievement. */
+.highlight-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+/* Styles supplementary information associated
+   with each educational or professional achievement. */
+.highlight-description {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* ----------------------------------------------------------
+   RESPONSIVE ABOUT SECTION
+   ---------------------------------------------------------- */
+
+/* Adjusts the introduction layout for smaller screens. */
+@media (max-width: 768px) {
+
+    /* Reduces vertical section spacing. */
+    .about-section {
+        padding-block: var(--spacing-3xl);
+    }
+
+    /* Stacks the introduction above the highlight cards. */
+    .about-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-xl);
+    }
+
+    /* Maintains comfortable paragraph sizing on mobile. */
+    .about-content p {
+        font-size: 1rem;
+    }
+}
