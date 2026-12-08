@@ -1647,3 +1647,100 @@ body {
         margin-top: calc(-1 * var(--spacing-md));
     }
 }
+
+/* ==========================================================
+   21. SHARED PAGE INTRODUCTION
+   ========================================================== */
+
+/* Provides a consistent introductory section for
+   secondary pages throughout the portfolio.
+
+   Unlike the homepage hero, secondary page introductions
+   use less vertical space to prioritize their main content. */
+.page-intro {
+    padding-block: var(--spacing-3xl);
+}
+
+/* Removes the default bottom margin from the shared
+   section heading because the introduction already
+   provides its own vertical spacing. */
+.page-intro .section-heading {
+    margin-bottom: 0;
+}
+
+/* Increases the description size to distinguish page
+   introductions from standard content sections. */
+.page-intro .section-description {
+    font-size: 1.125rem;
+}
+
+
+/* ----------------------------------------------------------
+   RESPONSIVE PAGE INTRODUCTION
+   ---------------------------------------------------------- */
+
+/* Reduces spacing and text size on smaller displays. */
+@media (max-width: 768px) {
+
+    .page-intro {
+        padding-block: var(--spacing-2xl);
+    }
+
+    .page-intro .section-description {
+        font-size: 1rem;
+    }
+}
+
+/* ==========================================================
+   22. PROJECT DIRECTORY
+   ========================================================== */
+
+/* Provides spacing beneath the project collection.
+
+   Top padding is unnecessary because the shared page
+   introduction already provides sufficient spacing. */
+.projects-section {
+    padding-bottom: var(--spacing-4xl);
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT DIRECTORY GRID
+   ---------------------------------------------------------- */
+
+/* Overrides the default two-column project grid.
+
+   Three equally sized columns allow visitors to browse
+   the complete project collection efficiently.
+
+   This class is exclusive to the project directory,
+   leaving the homepage featured projects unchanged. */
+.project-directory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE PROJECT DIRECTORY
+   ---------------------------------------------------------- */
+
+/* Reduces the grid to two columns on smaller desktops
+   and tablet displays to maintain readable project cards. */
+@media (max-width: 1024px) {
+
+    .project-directory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Displays one project card per row on mobile devices
+   and reduces the spacing beneath the project collection. */
+@media (max-width: 768px) {
+
+    .projects-section {
+        padding-bottom: var(--spacing-3xl);
+    }
+
+    .project-directory-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
