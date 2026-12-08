@@ -1215,3 +1215,85 @@ body {
         aspect-ratio: 16 / 9;
     }
 }
+
+/* ==========================================================
+   17. TECHNICAL SKILLS SECTION
+   ========================================================== */
+
+/* Establishes consistent section spacing and separates
+   the technical skills section from the featured projects. */
+.skills-section {
+    padding-block: var(--spacing-4xl);
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ----------------------------------------------------------
+   SKILLS GRID
+   ---------------------------------------------------------- */
+
+/* Arranges the four technical skill categories into
+   two equally sized columns.
+
+   CSS Grid automatically creates additional rows
+   as more skill cards are added. */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+}
+
+
+/* ----------------------------------------------------------
+   SKILL CARDS
+   ---------------------------------------------------------- */
+
+/* Defines the shared appearance and internal layout
+   of each technical skill category. */
+.skill-card {
+
+    /* Arranges the category heading and skill tags
+       vertically with consistent spacing. */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+
+    /* Maintains visual consistency with project cards. */
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    /* Provides internal spacing around the card content. */
+    padding: var(--spacing-xl);
+}
+
+/* Styles the heading of each technical skill category. */
+.skill-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE SKILLS SECTION
+   ---------------------------------------------------------- */
+
+/* Adjusts the technical skills layout for smaller screens. */
+@media (max-width: 768px) {
+
+    /* Reduces vertical spacing on smaller displays. */
+    .skills-section {
+        padding-block: var(--spacing-3xl);
+    }
+
+    /* Stacks skill cards into a single column. */
+    .skills-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Reduces internal card spacing to preserve
+       available content width on mobile devices. */
+    .skill-card {
+        padding: var(--spacing-lg);
+    }
+}
