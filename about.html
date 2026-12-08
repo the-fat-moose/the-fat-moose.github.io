@@ -1,7 +1,813 @@
-<!--
-    ABOUT PAGE
+<!DOCTYPE html>
 
-    This page will provide information about my professional
-    background, education, technical skills, work experience,
-    and career interests.
--->
+<!-- Defines the root HTML element and specifies English as the document language. -->
+<html lang="en">
+
+<!-- Contains document metadata and references to external resources. -->
+<head>
+
+    <!-- Sets the character encoding to support standard and special characters. -->
+    <meta charset="UTF-8">
+
+    <!-- Allows the website to scale correctly on mobile devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Provides a page-specific description for search engines. -->
+    <meta name="description" content="Learn more about Shelby Leggott's background, education, professional experience, and technical skills in game development and software development.">
+
+    <!-- Sets the title displayed in the browser tab. -->
+    <title>About | Shelby Leggott</title>
+
+    <!-- Links the shared CSS stylesheet responsible for website styling. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Links the shared JavaScript file.
+         The defer attribute ensures the HTML is parsed before execution. -->
+    <script src="js/main.js" defer></script>
+
+</head>
+
+<!-- Contains all visible content displayed on the webpage. -->
+<body>
+
+    <!-- ======================================================
+         WEBSITE HEADER AND NAVIGATION
+         ====================================================== -->
+
+    <!-- Contains the website branding and primary navigation.
+         CSS keeps this header visible while scrolling. -->
+    <header class="site-header">
+
+        <!-- Limits the content width and arranges the branding
+             and navigation using Flexbox. -->
+        <div class="container header-container">
+
+            <!-- Clickable branding that returns visitors to the homepage.
+
+                 Span elements allow individual portions of text
+                 to receive their own CSS styling. -->
+            <a href="index.html" class="site-brand">
+                <span class="brand-name">Shelby Leggott<span class="brand-accent">.</span></span>
+                <span class="brand-alias">TheFatMoose</span>
+            </a>
+
+            <!-- Identifies the primary navigation section.
+                 aria-label provides a description for screen readers. -->
+            <nav class="site-nav" aria-label="Main navigation">
+
+                <!-- An unordered list groups the navigation links. -->
+                <ul class="nav-list">
+
+                    <!-- Links to the homepage. -->
+                    <li>
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <!-- Links to the project directory. -->
+                    <li>
+                        <a href="projects.html" class="nav-link">Projects</a>
+                    </li>
+
+                    <!-- The active class highlights the current page.
+                        aria-current communicates this to assistive technologies. -->
+                    <li>
+                        <a href="about.html" class="nav-link active" aria-current="page">About</a>
+                    </li>
+
+                    <!-- Links to the downloadable resumes page. -->
+                    <li>
+                        <a href="resumes.html" class="nav-link">Resumes</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         MAIN PAGE CONTENT
+         ====================================================== -->
+
+    <!-- Contains the primary content of the About page.
+
+        The site-main class allows this section to occupy
+        the remaining space between the header and footer. -->
+    <main class="site-main">
+
+        <!-- Introduces me and displays my professional profile photo. -->
+        <section class="about-hero">
+            <div class="about-hero-container">
+
+                <!-- Contains the introductory text. -->
+                <div class="about-introduction">
+
+                    <!-- Primary heading for the About page. -->
+                    <h1>About Me</h1>
+
+                    <!-- Summarizes my professional interests. -->
+                    <p class="about-subtitle">
+                        Game Developer | Software Developer
+                    </p>
+
+                    <!-- Provides a brief personal introduction. -->
+                    <p class="about-description">
+                        Hi, I'm Shelby Leggott! I'm a developer
+                        passionate about creating engaging gameplay
+                        experiences, designing interactive systems,
+                        and solving complex technical problems.
+                    </p>
+
+                </div>
+
+                <!-- Contains my professional profile photograph. -->
+                <div class="about-profile">
+                    <img
+                        src="assets/images/profile.jpg"
+                        alt="Portrait of Shelby Leggott"
+                        class="about-profile-image"
+                    >
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================
+            MY JOURNEY SECTION
+            ====================================================== -->
+
+        <!-- Describes my personal background, educational journey,
+            development interests, and professional ambitions. -->
+        <section class="about-journey">
+
+            <!-- Reuses the shared container class to maintain
+                consistent alignment with the rest of the website. -->
+            <div class="container">
+
+                <!-- Identifies the section's primary topic. -->
+                <h2 class="about-section-title">My Journey</h2>
+
+                <!-- Groups the paragraphs describing my development journey. -->
+                <div class="about-journey-content">
+
+                    <!-- Explains the inspiration behind my interest
+                        in pursuing game development. -->
+                    <p>
+                        Growing up, video games were a significant part of my life,
+                        but it wasn't until the release of
+                        <em>The Legend of Zelda: Breath of the Wild</em> in 2017
+                        that I realized I wanted to be part of the industry that
+                        creates them. The experience inspired me to pursue game
+                        development and learn what goes into creating memorable
+                        interactive experiences of my own.
+                    </p>
+
+                    <!-- Describes my introduction to programming and
+                        formal game development education. -->
+                    <p>
+                        My programming journey began during my freshman year of
+                        high school, experimenting with Python's Turtle graphics
+                        library. During my sophomore year, I developed a stronger
+                        foundation in programming through Python and AP Computer
+                        Science courses. While attending Vernon Malone College
+                        and Career Academy, I began taking college-level courses
+                        through Wake Technical Community College's Simulation
+                        and Game Development program, where I gained my first
+                        hands-on experience developing games.
+                    </p>
+
+                    <!-- Explains my decision to pursue computer science
+                        and how it influenced my growth as a developer. -->
+                    <p>
+                        I chose to continue my education at UNC Charlotte because
+                        I wanted to develop a broader understanding of computer
+                        science. I believed that expanding my knowledge beyond
+                        game development would make me a stronger developer, and
+                        my experience at UNC Charlotte reinforced that belief.
+                        It has helped me approach development with a deeper
+                        technical understanding and a broader problem-solving
+                        perspective.
+                    </p>
+
+                    <!-- Highlights my development interests, career ambitions,
+                        and motivation for creating games and software. -->
+                    <p>
+                        Having spent years both playing and developing games,
+                        I've developed a particular interest in rich combat
+                        systems and engaging gameplay mechanics. Regardless of
+                        the size of the studio or project, my ultimate goal is
+                        to help create games that I can be proud of and that
+                        resonate with players. That same motivation extends to
+                        software development, where I find satisfaction in
+                        solving problems, building functional systems, and
+                        seeing my ideas and hard work develop into something
+                        tangible.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================================
+            TECHNICAL SKILLS SECTION
+            ====================================================== -->
+
+        <!-- Showcases my technical skills across game development,
+            software engineering, and information technology. -->
+        <section class="about-skills">
+
+            <!-- Reuses the shared container to maintain consistent
+                alignment with the other About page sections. -->
+            <div class="container">
+
+                <!-- Reuses the shared About page section heading. -->
+                <h2 class="about-section-title">Technical Skills</h2>
+
+                <!-- Groups the skill categories into a responsive grid. -->
+                <div class="skills-grid">
+
+                    <!-- LANGUAGES & WEB TECHNOLOGIES -->
+
+                    <!-- Contains programming languages, markup languages,
+                        styling languages, and data formats. -->
+                    <article class="skill-card">
+
+                        <!-- Identifies the skill category. -->
+                        <h3 class="skill-card-title">Languages &amp; Web Technologies</h3>
+
+                        <!-- Each list item represents an individual skill.
+                            CSS will display these items as visual tags. -->
+                        <ul class="skill-tags">
+                            <li>C#</li>
+                            <li>C++</li>
+                            <li>Python</li>
+                            <li>Java</li>
+                            <li>C</li>
+                            <li>Swift</li>
+                            <li>SQL</li>
+                            <li>HTML</li>
+                            <li>CSS</li>
+                            <li>JavaScript</li>
+                            <li>JSON</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- GAME DEVELOPMENT -->
+
+                    <!-- Contains game engines, gameplay programming
+                        techniques, and engine-specific technologies. -->
+                    <article class="skill-card">
+
+                        <h3 class="skill-card-title">Game Development</h3>
+
+                        <ul class="skill-tags">
+                            <li>Unity</li>
+                            <li>Unreal Engine 5</li>
+                            <li>Gameplay Programming</li>
+                            <li>Game AI</li>
+                            <li>A* Pathfinding</li>
+                            <li>Finite State Machines</li>
+                            <li>Unity Input System</li>
+                            <li>Unity Physics</li>
+                            <li>ScriptableObjects</li>
+                            <li>Coroutines</li>
+                            <li>Event Systems</li>
+                            <li>Serialization</li>
+                            <li>Editor Tools</li>
+                            <li>Animation Systems</li>
+                            <li>Level Design</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- SOFTWARE ENGINEERING -->
+
+                    <!-- Contains software design principles, architectural
+                        patterns, and general programming techniques. -->
+                    <article class="skill-card">
+
+                        <h3 class="skill-card-title">Software Engineering</h3>
+
+                        <ul class="skill-tags">
+                            <li>Object-Oriented Programming</li>
+                            <li>Software Architecture</li>
+                            <li>Data Structures</li>
+                            <li>Algorithms</li>
+                            <li>Modular Systems</li>
+                            <li>Data-Driven Design</li>
+                            <li>Event-Driven Programming</li>
+                            <li>Systems Integration</li>
+                            <li>Process Automation</li>
+                            <li>Scripting</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- DEVELOPMENT TOOLS & PLATFORMS -->
+
+                    <!-- Contains development environments, version control,
+                        databases, project management tools, and operating systems. -->
+                    <article class="skill-card">
+
+                        <h3 class="skill-card-title">Development Tools &amp; Platforms</h3>
+
+                        <ul class="skill-tags">
+                            <li>Git</li>
+                            <li>GitHub</li>
+                            <li>Visual Studio</li>
+                            <li>Visual Studio Code</li>
+                            <li>MySQL</li>
+                            <li>Trello</li>
+                            <li>Windows</li>
+                            <li>Linux</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- TESTING & DEVELOPMENT PRACTICES -->
+
+                    <!-- Contains quality assurance techniques, development
+                        methodologies, and technical collaboration skills. -->
+                    <article class="skill-card">
+
+                        <h3 class="skill-card-title">Testing &amp; Development Practices</h3>
+
+                        <ul class="skill-tags">
+                            <li>Debugging</li>
+                            <li>Software Testing</li>
+                            <li>Functional Testing</li>
+                            <li>Unit Testing Frameworks</li>
+                            <li>Playtesting</li>
+                            <li>Optimization</li>
+                            <li>Agile/Scrum</li>
+                            <li>Technical Leadership</li>
+                            <li>Technical Documentation</li>
+                        </ul>
+
+                    </article>
+
+
+                    <!-- INFORMATION TECHNOLOGY -->
+
+                    <!-- Contains enterprise IT support, troubleshooting,
+                        deployment, and system administration skills. -->
+                    <article class="skill-card">
+
+                        <h3 class="skill-card-title">Information Technology</h3>
+
+                        <ul class="skill-tags">
+                            <li>Enterprise IT Support</li>
+                            <li>Hardware Troubleshooting</li>
+                            <li>Software Troubleshooting</li>
+                            <li>Operating System Troubleshooting</li>
+                            <li>Software Deployment</li>
+                            <li>System Administration</li>
+                            <li>Technical Communication</li>
+                        </ul>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================================
+            EDUCATION & EXPERIENCE SECTION
+            ====================================================== -->
+
+        <!-- Highlights my academic qualifications and professional
+            employment experience. -->
+        <section class="about-experience">
+
+            <!-- Maintains consistent alignment with other page sections. -->
+            <div class="container">
+
+                <!-- Reuses the shared About page section heading. -->
+                <h2 class="about-section-title">Education &amp; Experience</h2>
+
+                <!-- Arranges education and professional experience
+                    into two responsive columns. -->
+                <div class="experience-grid">
+
+                    <!-- EDUCATION COLUMN -->
+
+                    <!-- Groups my academic qualifications. -->
+                    <div class="experience-column">
+
+                        <!-- Identifies the education subsection. -->
+                        <h3 class="experience-column-title">Education</h3>
+
+                        <!-- UNC Charlotte degree information. -->
+                        <article class="experience-card">
+
+                            <!-- Displays the expected graduation date. -->
+                            <p class="experience-date">Expected December 2026</p>
+
+                            <!-- Identifies the educational institution. -->
+                            <h4 class="experience-organization">UNC Charlotte</h4>
+
+                            <!-- Displays the degree being pursued. -->
+                            <p class="experience-role">
+                                Bachelor of Science in Computer Science
+                            </p>
+
+                            <!-- Provides additional degree information. -->
+                            <p class="experience-description">
+                                Concentration: AI, Robotics, and Gaming
+                            </p>
+
+                        </article>
+
+                        <!-- Wake Tech degree information. -->
+                        <article class="experience-card">
+
+                            <p class="experience-date">2024</p>
+
+                            <h4 class="experience-organization">
+                                Wake Technical Community College
+                            </h4>
+
+                            <p class="experience-role">
+                                Associate in Applied Science in Simulation
+                                and Game Development
+                            </p>
+
+                            <p class="experience-description">
+                                Specialization: Programming
+                            </p>
+
+                        </article>
+
+                    </div>
+
+
+                    <!-- PROFESSIONAL EXPERIENCE COLUMN -->
+
+                    <!-- Groups my professional employment history. -->
+                    <div class="experience-column">
+
+                        <!-- Identifies the professional experience subsection. -->
+                        <h3 class="experience-column-title">
+                            Professional Experience
+                        </h3>
+
+                        <!-- UNC Charlotte OneIT employment information. -->
+                        <article class="experience-card">
+
+                            <!-- Displays the employment period. -->
+                            <p class="experience-date">
+                                September 2024 &ndash; December 2026
+                            </p>
+
+                            <!-- Identifies the employer. -->
+                            <h4 class="experience-organization">
+                                UNC Charlotte &mdash; OneIT
+                            </h4>
+
+                            <!-- Displays the professional job title. -->
+                            <p class="experience-role">
+                                Desktop Support Technician
+                            </p>
+
+                            <!-- Provides additional employment context. -->
+                            <p class="experience-metadata">
+                                Student Employee | Red Team
+                            </p>
+
+                            <!-- Summarizes technical responsibilities
+                                and professional experience. -->
+                            <p class="experience-description">
+                                Provided enterprise IT support to university
+                                faculty and staff, troubleshooting hardware,
+                                software, and operating system issues.
+                                Contributed to process automation, scripting,
+                                technical documentation, software deployment,
+                                and system administration while collaborating
+                                with IT professionals.
+                            </p>
+
+                        </article>
+
+                        <!-- GameStop employment information. -->
+                        <article class="experience-card">
+
+                            <p class="experience-date">
+                                June 2022 &ndash; February 2024
+                            </p>
+
+                            <h4 class="experience-organization">GameStop</h4>
+
+                            <p class="experience-role">Senior Game Advisor</p>
+
+                            <p class="experience-description">
+                                Served as a keyholder responsible for store
+                                operations, opening and closing procedures,
+                                and independent decision-making. Trained new
+                                employees and developed strong communication,
+                                leadership, and customer service skills.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================================
+            AWARDS & ACHIEVEMENTS SECTION
+            ====================================================== -->
+
+        <!-- Highlights notable awards and professional achievements. -->
+        <section class="about-awards">
+
+            <!-- Maintains consistent alignment with other page sections. -->
+            <div class="container">
+
+                <!-- Reuses the shared About page section heading. -->
+                <h2 class="about-section-title">Awards &amp; Achievements</h2>
+
+                <!-- Groups award cards and supports future additions. -->
+                <div class="awards-list">
+
+                    <!-- Highlights the award received for Opposites Attract
+                        at the 2022 East Coast Game Conference. -->
+                    <article class="award-card">
+
+                        <!-- Displays a decorative trophy icon.
+                            The aria-hidden attribute prevents screen readers
+                            from announcing unnecessary decorative content. -->
+                        <div class="award-icon" aria-hidden="true">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M8 21h8"/>
+                                <path d="M12 17v4"/>
+                                <path d="M7 4h10v8a5 5 0 0 1-10 0z"/>
+                                <path d="M7 6H3v2a4 4 0 0 0 4 4"/>
+                                <path d="M17 6h4v2a4 4 0 0 1-4 4"/>
+                            </svg>
+                        </div>
+
+                        <!-- Groups the award information and project link. -->
+                        <div class="award-content">
+
+                            <!-- Displays when the award was received. -->
+                            <p class="award-date">April 2022</p>
+
+                            <!-- Identifies the award and conference. -->
+                            <h3 class="award-title">
+                                First Place &mdash; East Coast Game Conference
+                            </h3>
+
+                            <!-- Identifies the specific showcase. -->
+                            <p class="award-subtitle">Wake Tech Showcase</p>
+
+                            <!-- Identifies the winning project and team size. -->
+                            <p class="award-metadata">
+                                Opposites Attract | Three-Person Development Team
+                            </p>
+
+                            <!-- Describes the achievement and my contribution. -->
+                            <p class="award-description">
+                                Earned first place at the 2022 East Coast Game
+                                Conference Wake Tech Showcase for Opposites
+                                Attract, a collaborative game project for which
+                                I led programming efforts.
+                            </p>
+
+                            <!-- Links to the dedicated project showcase page. -->
+                            <a href="projects/opposites-attract.html" class="award-link">
+                                View Project &rarr;
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================================
+            CONTACT CALL TO ACTION SECTION
+            ====================================================== -->
+
+        <!-- Encourages visitors to initiate professional contact
+            after learning about my background and experience. -->
+        <section class="contact-section" aria-labelledby="contact-title">
+
+            <!-- Maintains consistent alignment with other page sections. -->
+            <div class="container">
+
+                <!-- Reuses the contact panel styling from the homepage. -->
+                <div class="contact-panel">
+
+                    <!-- Reuses the shared section label styling. -->
+                    <p class="section-label">Get in Touch</p>
+
+                    <!-- Identifies the primary heading of the contact section. -->
+                    <h2 id="contact-title">
+                        Let's Connect<span class="text-accent">.</span>
+                    </h2>
+
+                    <!-- Communicates my professional interests and
+                        willingness to connect with other developers. -->
+                    <p class="contact-description">
+                        I'm always interested in new opportunities,
+                        collaborative projects, and connecting with others
+                        in game development and software engineering.
+                    </p>
+
+                    <!-- Communicates my location and relocation flexibility. -->
+                    <p class="contact-location">
+                        Based in North Carolina &middot; Open to relocation
+                    </p>
+
+                    <!-- Groups the primary professional calls to action. -->
+                    <div class="contact-actions">
+
+                        <!-- Directs visitors toward the dedicated resumes page. -->
+                        <a href="resumes.html" class="button button-primary">
+                            View My Resumes
+                        </a>
+
+                        <!-- Opens the visitor's default email application. -->
+                        <a href="mailto:shelby.leggott@gmail.com" class="button button-secondary">
+                            Contact Me
+                        </a>
+
+                        <!-- Opens my LinkedIn profile in a separate browser tab.
+
+                            The rel attribute provides additional security
+                            and privacy when opening external websites. -->
+                        <a href="https://www.linkedin.com/in/shelby-leggott/" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+                            Connect on LinkedIn
+                        </a>
+
+                    </div>
+
+                    <!-- Provides an alternative contact method for visitors
+                        without a configured default email application. -->
+                    <div class="contact-email">
+
+                        <!-- Displays the email address as selectable text.
+
+                            The existing JavaScript uses this ID to retrieve
+                            the email address for clipboard operations. -->
+                        <span id="contact-email-address">
+                            shelby.leggott@gmail.com
+                        </span>
+
+                        <!-- Reuses the existing JavaScript clipboard functionality. -->
+                        <button type="button" id="copy-email-button" class="copy-button">
+                            Copy Email
+                        </button>
+
+                    </div>
+
+                    <!-- Communicates clipboard operation results to visitors
+                        and announces updates to assistive technologies. -->
+                    <p id="copy-email-status" class="copy-status" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         WEBSITE FOOTER
+         ====================================================== -->
+
+    <!-- Contains professional links, copyright information,
+         and website development credits. -->
+    <footer class="site-footer">
+
+        <!-- Maintains consistent alignment with the rest of the website. -->
+        <div class="container">
+
+            <!-- Arranges the branding and professional links
+                 into separate sections using Flexbox. -->
+            <div class="footer-content">
+
+                <!-- FOOTER BRANDING -->
+
+                <!-- Contains professional identification and branding. -->
+                <div class="footer-brand">
+
+                    <!-- Reuses the header branding classes to maintain
+                         a consistent appearance throughout the website. -->
+                    <a href="index.html" class="site-brand">
+                        <span class="brand-name">Shelby Leggott<span class="brand-accent">.</span></span>
+                        <span class="brand-alias">TheFatMoose</span>
+                    </a>
+
+                    <!-- Brief description of professional roles. -->
+                    <p class="footer-tagline">
+                        Game Developer | Software Developer
+                    </p>
+
+                </div>
+
+
+                <!-- PROFESSIONAL LINKS -->
+
+                <!-- Groups external professional profiles. -->
+                <div class="footer-connect">
+
+                    <!-- Heading identifying the professional links section. -->
+                    <h2 class="footer-heading">Connect</h2>
+
+                    <!-- External links use target="_blank" to open
+                         their destinations in a new browser tab.
+
+                         rel="noopener noreferrer" prevents external
+                         websites from accessing the original browser
+                         window and suppresses referrer information. -->
+                    <ul class="footer-links">
+
+                        <!-- Professional GitHub profile. -->
+                        <li>
+                            <a href="https://github.com/the-fat-moose" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </li>
+
+                        <!-- Professional LinkedIn profile. -->
+                        <li>
+                            <a href="https://www.linkedin.com/in/shelby-leggott/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </li>
+
+                        <!-- Professional YouTube channel. -->
+                        <li>
+                            <a href="https://www.youtube.com/@TheFatMooseDev" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        </li>
+
+                        <!-- itch.io game development profile. -->
+                        <li>
+                            <a href="https://slleggott.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+                        </li>
+
+                        <!-- The mailto protocol opens the visitor's
+                             default email application with the
+                             recipient address already populated. -->
+                        <li>
+                            <a href="mailto:shelby.leggott@gmail.com">Email</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- COPYRIGHT AND DEVELOPMENT CREDITS -->
+
+            <!-- Contains supplementary footer information. -->
+            <div class="footer-bottom">
+
+                <!-- The &copy; HTML entity displays the copyright symbol.
+
+                     JavaScript locates the copyright-year element
+                     using its unique ID and updates its displayed
+                     value to the current calendar year. -->
+                <p>&copy; <span id="copyright-year">2026</span> Shelby Leggott. All rights reserved.</p>
+
+                <!-- Identifies the technologies used to build the website. -->
+                <p>Built with HTML, CSS, and JavaScript.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
