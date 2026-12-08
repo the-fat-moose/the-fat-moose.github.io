@@ -2,19 +2,351 @@
    GLOBAL STYLESHEET
    ==========================================================
 
-   This stylesheet defines the shared visual appearance of
-   the portfolio website.
+   Defines the shared visual appearance of the portfolio.
 
-   Future sections will include:
-   - CSS variables and color palette
-   - Global typography
-   - Navigation bar
-   - Footer
-   - Buttons and links
-   - Project cards
-   - Page-specific layouts
-   - Responsive design
-
-   Currently, this file serves as a placeholder while the
-   initial website structure and deployment are established.
+   Contents:
+   1. Font Imports
+   2. Design Variables
+   3. Global Reset
+   4. Base Document Styles
+   5. Typography
+   6. Links
+   7. Media Elements
+   8. Layout Utilities
+   9. Accessibility
    ========================================================== */
+
+
+/* ==========================================================
+   1. FONT IMPORTS
+   ========================================================== */
+
+/* Imports our selected fonts from Google Fonts.
+   Multiple font weights allow us to control text emphasis
+   without requiring separate font families. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+/* ==========================================================
+   2. DESIGN VARIABLES
+   ========================================================== */
+
+/* The :root selector represents the root HTML element.
+
+   CSS custom properties declared here are globally accessible.
+   They allow us to maintain consistent styling throughout
+   the website without repeatedly hardcoding values.
+
+   Custom properties are retrieved using the var() function. */
+:root {
+
+    /* Background and surface colors. */
+    --color-background: #121212;
+    --color-surface: #1E1E24;
+    --color-surface-elevated: #2A2A32;
+
+    /* Branding and interactive accent colors. */
+    --color-primary: #9B6DFF;
+    --color-secondary: #E879B9;
+    --color-primary-hover: #B89AFF;
+
+    /* Text and border colors. */
+    --color-text-primary: #F5F5F5;
+    --color-text-secondary: #A1A1AA;
+    --color-border: #36363F;
+
+    /* Font families.
+       Additional fonts act as fallbacks if Google Fonts
+       cannot be loaded. */
+    --font-heading: 'Space Grotesk', Arial, sans-serif;
+    --font-body: 'Inter', Arial, sans-serif;
+    --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+    /* Typography settings.
+       rem units are relative to the root element's font size.
+       At the default 16px font size, 1rem equals 16px. */
+    --font-size-base: 1rem;
+    --line-height-base: 1.6;
+    --line-height-heading: 1.2;
+
+    /* Spacing scale based on multiples of 4px. */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --spacing-3xl: 64px;
+    --spacing-4xl: 96px;
+
+    /* Border radius controls the rounding of corners. */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+
+    /* Maximum width of the main website content. */
+    --container-max-width: 1200px;
+
+    /* Horizontal padding prevents content from touching
+       the edges of the browser window. */
+    --container-padding: 24px;
+
+    /* Shared transition duration for interactive elements. */
+    --transition-duration: 200ms;
+}
+
+
+/* ==========================================================
+   3. GLOBAL RESET
+   ========================================================== */
+
+/* The universal selector (*) targets every HTML element.
+
+   ::before and ::after target generated pseudo-elements.
+
+   border-box ensures that padding and borders are included
+   within an element's specified width and height. This
+   makes element sizing more predictable. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Removes default browser spacing from common elements.
+   We will explicitly define spacing where it is needed. */
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+    margin: 0;
+}
+
+
+/* ==========================================================
+   4. BASE DOCUMENT STYLES
+   ========================================================== */
+
+/* Defines settings for the root HTML element. */
+html {
+
+    /* Enables smooth scrolling when navigating to an
+       anchor link within the current page. */
+    scroll-behavior: smooth;
+
+    /* Informs the browser that this website uses a dark
+       color scheme for native interface elements. */
+    color-scheme: dark;
+}
+
+/* Defines the default appearance of visible page content.
+   Child elements inherit many of these properties unless
+   they explicitly override them. */
+body {
+
+    /* Ensures the body is at least as tall as the viewport.
+       vh units represent a percentage of viewport height. */
+    min-height: 100vh;
+
+    /* Applies the website's global background and text colors. */
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+
+    /* Establishes the default typography for body content. */
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+}
+
+
+/* ==========================================================
+   5. TYPOGRAPHY
+   ========================================================== */
+
+/* Applies consistent typography to all heading levels. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    color: var(--color-text-primary);
+}
+
+/* The clamp() function defines a responsive value using
+   three arguments: minimum, preferred, and maximum.
+
+   This allows heading sizes to adapt to the viewport
+   without requiring multiple media queries.
+
+   vw units represent a percentage of viewport width. */
+h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+}
+
+h2 {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+h3 {
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+h4 {
+    font-size: 1.25rem;
+}
+
+h5 {
+    font-size: 1.125rem;
+}
+
+h6 {
+    font-size: 1rem;
+}
+
+/* Paragraphs use the global body typography. */
+p {
+    line-height: var(--line-height-base);
+}
+
+/* Applies our monospace font to code-related elements.
+
+   code: Inline code.
+   pre: Preformatted text that preserves whitespace.
+   kbd: Keyboard input.
+   samp: Sample program output. */
+code,
+pre,
+kbd,
+samp {
+    font-family: var(--font-mono);
+}
+
+
+/* ==========================================================
+   6. LINKS
+   ========================================================== */
+
+/* Styles anchor elements, which are used for hyperlinks. */
+a {
+    color: var(--color-primary);
+    text-decoration: underline;
+
+    /* Animates color changes instead of switching instantly. */
+    transition: color var(--transition-duration) ease;
+}
+
+/* The :hover pseudo-class applies when the user's mouse
+   cursor is positioned over an element. */
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+
+/* ==========================================================
+   7. MEDIA ELEMENTS
+   ========================================================== */
+
+/* Prevents images and videos from exceeding the width
+   of their parent containers.
+
+   Setting height to auto preserves their aspect ratios.
+
+   display: block removes the small baseline gap that
+   browsers normally reserve beneath inline media. */
+img,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ==========================================================
+   8. LAYOUT UTILITIES
+   ========================================================== */
+
+/* A reusable container class that centers page content
+   and prevents it from becoming excessively wide.
+
+   Classes are identified by a period (.) in CSS and are
+   assigned to HTML elements using the class attribute. */
+.container {
+    width: 100%;
+    max-width: var(--container-max-width);
+
+    /* Automatically distributes available horizontal space
+       equally on both sides of the container. */
+    margin-inline: auto;
+
+    /* Adds equal padding to the left and right sides. */
+    padding-inline: var(--container-padding);
+}
+
+/* A reusable class for less prominent text, such as
+   project metadata, dates, and supplementary information. */
+.text-secondary {
+    color: var(--color-text-secondary);
+}
+
+/* A reusable class for highlighted branding text. */
+.text-accent {
+    color: var(--color-primary);
+}
+
+
+/* ==========================================================
+   9. ACCESSIBILITY
+   ========================================================== */
+
+/* Displays a visible outline when an interactive element
+   receives keyboard focus.
+
+   This helps keyboard users identify their current
+   position while navigating the website. */
+:focus-visible {
+    outline: 2px solid var(--color-primary-hover);
+    outline-offset: 4px;
+}
+
+/* Controls the appearance of text selected by the user. */
+::selection {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+/* Media queries conditionally apply styles based on
+   device characteristics or user preferences.
+
+   This query respects users who have enabled reduced
+   motion in their operating system accessibility settings. */
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Reduces horizontal padding on smaller screens to
+   preserve available space for the main content. */
+@media (max-width: 768px) {
+
+    :root {
+        --container-padding: 16px;
+    }
+}
