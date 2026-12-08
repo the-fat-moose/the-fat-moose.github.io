@@ -510,3 +510,180 @@ video {
         font-size: 0.875rem;
     }
 }
+/* ==========================================================
+   11. WEBSITE FOOTER
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   PAGE HEIGHT AND FOOTER POSITIONING
+   ---------------------------------------------------------- */
+
+/* Converts the body into a vertical Flexbox container.
+
+   This allows the header, main content, and footer to
+   participate in a shared vertical page layout. */
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Allows the main content to grow and occupy any remaining
+   vertical space between the header and footer.
+
+   This keeps the footer at the bottom of the viewport
+   when a page contains very little content.
+
+   On longer pages, the footer remains below the content
+   and scrolls naturally with the rest of the document. */
+.site-main {
+    flex: 1;
+}
+
+
+/* ----------------------------------------------------------
+   FOOTER CONTAINER
+   ---------------------------------------------------------- */
+
+/* Defines the overall appearance of the footer. */
+.site-footer {
+
+    /* Uses a slightly lighter surface color to visually
+       separate the footer from the main page content. */
+    background-color: var(--color-surface);
+
+    /* Adds a subtle dividing line above the footer. */
+    border-top: 1px solid var(--color-border);
+
+    /* Provides vertical breathing room around the content. */
+    padding-block: var(--spacing-xl);
+}
+
+/* Arranges the branding and professional links horizontally. */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--spacing-xl);
+
+    /* Separates the primary footer content from the
+       copyright and development credit section. */
+    padding-bottom: var(--spacing-xl);
+}
+
+
+/* ----------------------------------------------------------
+   FOOTER BRANDING
+   ---------------------------------------------------------- */
+
+/* Arranges the branding and professional tagline vertically. */
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+}
+
+/* Styles the supplementary professional description. */
+.footer-tagline {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* ----------------------------------------------------------
+   PROFESSIONAL LINKS
+   ---------------------------------------------------------- */
+
+/* Arranges the section heading and links vertically. */
+.footer-connect {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+/* Overrides the global heading size to create a smaller
+   heading appropriate for the footer. */
+.footer-heading {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* Removes default list styling and arranges the
+   professional links vertically using Flexbox. */
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Styles anchor elements located inside the footer list.
+
+   A space between selectors targets descendants of
+   the preceding element or class. */
+.footer-links a {
+    font-size: 0.875rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
+
+/* Applies the primary accent color when a visitor
+   hovers over a professional link. */
+.footer-links a:hover {
+    color: var(--color-primary-hover);
+}
+
+
+/* ----------------------------------------------------------
+   COPYRIGHT AND DEVELOPMENT CREDITS
+   ---------------------------------------------------------- */
+
+/* Styles the secondary footer section. */
+.footer-bottom {
+
+    /* Separates the copyright section from the
+       primary footer content. */
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--spacing-lg);
+
+    /* Arranges the copyright and development credits
+       vertically with consistent spacing. */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+
+    /* Centers the text and reduces its visual prominence. */
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE FOOTER
+   ---------------------------------------------------------- */
+
+/* Adjusts the footer layout for smaller screens. */
+@media (max-width: 768px) {
+
+    /* Stacks the branding and professional links vertically. */
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    /* Centers the branding and tagline. */
+    .footer-brand {
+        align-items: center;
+    }
+
+    /* Centers the professional links. */
+    .footer-connect {
+        align-items: center;
+    }
+}
