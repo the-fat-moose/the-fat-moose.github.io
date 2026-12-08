@@ -916,3 +916,302 @@ body {
         width: 100%;
     }
 }
+
+/* ==========================================================
+   14. SHARED SECTION STYLES
+   ========================================================== */
+
+/* Provides reusable styling for section introductions
+   throughout the portfolio website. */
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Displays a small technical-style label above
+   the primary section heading. */
+.section-label {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-primary-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Styles the supporting description beneath
+   a section heading. */
+.section-description {
+    font-size: 1rem;
+    color: var(--color-text-secondary);
+    max-width: 65ch;
+}
+
+/* Centers supplementary navigation buttons
+   beneath a section's primary content. */
+.section-actions {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--spacing-xl);
+}
+
+
+/* ==========================================================
+   15. FEATURED PROJECTS SECTION
+   ========================================================== */
+
+/* Establishes the spacing and visual separation
+   between the hero and featured projects sections. */
+.featured-section {
+    padding-block: var(--spacing-4xl);
+    border-top: 1px solid var(--color-border);
+}
+
+
+/* ==========================================================
+   16. REUSABLE PROJECT CARDS
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   PROJECT GRID
+   ---------------------------------------------------------- */
+
+/* CSS Grid provides a two-dimensional layout system.
+
+   repeat(2, minmax(0, 1fr)) creates two equally sized
+   columns that can shrink when necessary.
+
+   The fr unit represents a fraction of the available space. */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-lg);
+}
+
+
+/* ----------------------------------------------------------
+   BASE PROJECT CARD
+   ---------------------------------------------------------- */
+
+/* Defines the shared appearance of every project card. */
+.project-card {
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+
+    /* Prevents images and other child elements from
+       extending beyond the card's rounded corners. */
+    overflow: hidden;
+
+    /* Smoothly animates the card's hover effects. */
+    transition:
+        border-color var(--transition-duration) ease,
+        transform var(--transition-duration) ease;
+}
+
+/* Highlights the card when the visitor hovers over it. */
+.project-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT IMAGES
+   ---------------------------------------------------------- */
+
+/* Maintains a consistent widescreen image container.
+
+   aspect-ratio specifies the relationship between
+   the container's width and height. */
+.project-image {
+    aspect-ratio: 16 / 9;
+    background-color: var(--color-surface-elevated);
+    overflow: hidden;
+}
+
+/* Makes the image fill its container.
+
+   object-fit: cover preserves the image's proportions
+   while cropping any excess content when necessary. */
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT CONTENT
+   ---------------------------------------------------------- */
+
+/* Arranges the descriptive content vertically. */
+.project-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+
+    /* Allows the content area to fill remaining card space. */
+    flex: 1;
+}
+
+/* Styles the optional flagship project label. */
+.project-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-primary-hover);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Styles the project's primary title. */
+.project-title {
+    font-size: 1.5rem;
+}
+
+/* Displays supplementary project information,
+   including development roles and dates. */
+.project-metadata {
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+}
+
+/* Styles the project's descriptive paragraph. */
+.project-description {
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT TECHNOLOGY TAGS
+   ---------------------------------------------------------- */
+
+/* Arranges technology tags horizontally and allows
+   them to wrap onto additional rows. */
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Styles each individual technology tag. */
+.project-tags li {
+    background-color: var(--color-surface-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+
+    padding: var(--spacing-xs) var(--spacing-sm);
+
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT NAVIGATION LINKS
+   ---------------------------------------------------------- */
+
+/* Styles links to dedicated project pages. */
+.project-link {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-primary-hover);
+    text-decoration: none;
+
+    /* Automatically consumes remaining vertical space,
+       keeping project links near the bottom of each card. */
+    margin-top: auto;
+    padding-top: var(--spacing-sm);
+}
+
+/* Highlights the navigation link when hovered over. */
+.project-link:hover {
+    color: var(--color-text-primary);
+}
+
+
+/* ----------------------------------------------------------
+   FLAGSHIP PROJECT VARIANT
+   ---------------------------------------------------------- */
+
+/* Allows the flagship card to span every grid column.
+
+   The value -1 refers to the final grid line.
+
+   A nested grid arranges the image and descriptive
+   content horizontally within the flagship card. */
+.project-card-featured {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+/* Allows the flagship image container to fill the
+   available height of the card instead of maintaining
+   a fixed widescreen aspect ratio. */
+.project-card-featured .project-image {
+    aspect-ratio: auto;
+}
+
+/* Provides additional spacing for flagship content. */
+.project-card-featured .project-content {
+    padding: var(--spacing-xl);
+}
+
+/* Gives the flagship project a more prominent title. */
+.project-card-featured .project-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE PROJECT CARDS
+   ---------------------------------------------------------- */
+
+/* Converts project cards into a single-column layout
+   when insufficient horizontal space is available. */
+@media (max-width: 768px) {
+
+    /* Reduces the featured section's vertical spacing. */
+    .featured-section {
+        padding-block: var(--spacing-3xl);
+    }
+
+    /* Displays one project card per row. */
+    .project-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Stacks the flagship image above its content. */
+    .project-card-featured {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    /* Maintains consistent padding across all cards. */
+    .project-card-featured .project-content {
+        padding: var(--spacing-lg);
+    }
+
+    /* Restores the widescreen image proportions when
+    the flagship card switches to a vertical layout. */
+    .project-card-featured .project-image {
+        aspect-ratio: 16 / 9;
+    }
+}
