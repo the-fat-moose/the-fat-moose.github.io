@@ -687,3 +687,232 @@ body {
         align-items: center;
     }
 }
+
+/* ==========================================================
+   12. SHARED BUTTON STYLES
+   ========================================================== */
+
+/* Defines reusable button styling.
+
+   Individual button variants inherit these shared rules
+   and override their colors and backgrounds as needed.
+
+   This avoids duplicating styling across the website. */
+.button {
+
+    /* inline-flex allows the element to behave like an
+       inline element while using Flexbox internally. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    /* Provides internal spacing around the button text. */
+    padding: 12px 24px;
+
+    /* Maintains a comfortable interactive target size. */
+    min-height: 48px;
+
+    /* Establishes consistent button typography. */
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+
+    /* Removes the default hyperlink underline. */
+    text-decoration: none;
+
+    /* Reserves space for a border so button variants
+       maintain consistent dimensions. */
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+
+    /* Smoothly animates changes to visual properties. */
+    transition:
+        background-color var(--transition-duration) ease,
+        border-color var(--transition-duration) ease,
+        color var(--transition-duration) ease,
+        transform var(--transition-duration) ease;
+}
+
+
+/* ----------------------------------------------------------
+   PRIMARY BUTTON
+   ---------------------------------------------------------- */
+
+/* Primary buttons represent the most important action
+   within a particular section of the website. */
+.button-primary {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
+
+/* Lightens the button and moves it slightly upward
+   when the visitor positions their cursor over it.
+
+   translateY() moves an element along the vertical axis.
+   Negative values move the element upward. */
+.button-primary:hover {
+    background-color: var(--color-primary-hover);
+    color: var(--color-background);
+    transform: translateY(-2px);
+}
+
+
+/* ----------------------------------------------------------
+   SECONDARY BUTTON
+   ---------------------------------------------------------- */
+
+/* Secondary buttons provide an alternative action
+   without competing visually with the primary button. */
+.button-secondary {
+    background-color: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary-hover);
+}
+
+/* Adds a subtle background when hovered over. */
+.button-secondary:hover {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-primary-hover);
+    color: var(--color-text-primary);
+    transform: translateY(-2px);
+}
+
+
+/* ==========================================================
+   13. HOMEPAGE HERO SECTION
+   ========================================================== */
+
+/* Defines the outer hero section. */
+.hero-section {
+
+    /* Adds substantial vertical spacing to establish
+       the hero as the primary introductory section. */
+    padding-block: var(--spacing-4xl);
+}
+
+/* Controls the arrangement of content within the hero. */
+.hero-container {
+    display: flex;
+    align-items: center;
+}
+
+/* Arranges introductory elements vertically.
+
+   Limiting the width improves readability by preventing
+   paragraphs from stretching across the entire screen. */
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+    max-width: 850px;
+}
+
+
+/* ----------------------------------------------------------
+   HERO TYPOGRAPHY
+   ---------------------------------------------------------- */
+
+/* Styles the small professional role label above
+   the primary heading. */
+.hero-label {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-primary-hover);
+
+    /* Converts displayed text to uppercase without
+       modifying the original HTML content. */
+    text-transform: uppercase;
+
+    /* Increases spacing between individual characters. */
+    letter-spacing: 0.08em;
+}
+
+/* Overrides the global h1 size to give the homepage
+   introduction greater visual prominence.
+
+   clamp() allows the heading to scale between
+   minimum and maximum sizes based on viewport width. */
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.04em;
+}
+
+/* Styles the secondary introductory statement. */
+.hero-subtitle {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text-secondary);
+}
+
+/* Styles the supporting introductory paragraph.
+
+   The ch unit is based on the width of the font's
+   zero character and is useful for limiting the
+   approximate length of a line of text. */
+.hero-description {
+    font-size: 1.125rem;
+    color: var(--color-text-secondary);
+    max-width: 65ch;
+}
+
+
+/* ----------------------------------------------------------
+   HERO ACTIONS
+   ---------------------------------------------------------- */
+
+/* Arranges the primary and secondary action buttons
+   horizontally with consistent spacing.
+
+   flex-wrap allows buttons to move onto another row
+   when insufficient horizontal space is available. */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-sm);
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE HERO SECTION
+   ---------------------------------------------------------- */
+
+/* Adjusts the hero layout for tablets and mobile devices. */
+@media (max-width: 768px) {
+
+    /* Reduces vertical spacing on smaller displays. */
+    .hero-section {
+        padding-block: var(--spacing-3xl);
+    }
+
+    /* Reduces spacing between introductory elements. */
+    .hero-content {
+        gap: var(--spacing-md);
+    }
+
+    /* Maintains comfortable paragraph sizing on mobile. */
+    .hero-description {
+        font-size: 1rem;
+    }
+}
+
+/* Provides additional layout adjustments for
+   particularly narrow mobile displays. */
+@media (max-width: 480px) {
+
+    /* Stacks action buttons vertically and allows
+       them to occupy the available content width. */
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    /* Makes both hero buttons equal in width. */
+    .hero-actions .button {
+        width: 100%;
+    }
+}

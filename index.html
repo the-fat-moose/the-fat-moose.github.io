@@ -98,25 +98,82 @@
          the remaining space between the header and footer. -->
     <main class="site-main">
 
-        <!-- Temporary homepage content.
+        <!-- ======================================================
+            HOMEPAGE HERO SECTION
+            ====================================================== -->
 
-             The container class aligns this content with the
-             header and footer while providing horizontal padding.
+        <!-- The section element groups related content into a
+            distinct, meaningful portion of the webpage.
 
-             This entire section will be replaced when we
-             implement the actual homepage. -->
-        <div class="container">
+            The hero section introduces the portfolio owner
+            and directs visitors toward projects and resumes. -->
+        <section class="hero-section" aria-labelledby="hero-title">
 
-            <!-- Primary page heading. -->
-            <h1>Shelby Leggott</h1>
+            <!-- The container class maintains consistent alignment
+                with the website header and footer. -->
+            <div class="container hero-container">
 
-            <!-- Secondary heading identifying professional roles. -->
-            <h2>Game Developer | Software Developer</h2>
+                <!-- Groups the introductory content so CSS can
+                    control its width, alignment, and spacing. -->
+                <div class="hero-content">
 
-            <!-- Temporary website development message. -->
-            <p>Portfolio currently under development.</p>
+                    <!-- A small introductory label identifying
+                        the portfolio owner's professional roles. -->
+                    <p class="hero-label">
+                        Game Developer / Software Developer
+                    </p>
 
-        </div>
+                    <!-- The primary heading of the homepage.
+
+                        The ID connects this heading to the
+                        section's aria-labelledby attribute,
+                        providing an accessible section name. -->
+                    <h1 id="hero-title" class="hero-title">
+                        Hi, I'm Shelby Leggott<span class="text-accent">.</span>
+                    </h1>
+
+                    <!-- A concise statement describing the
+                        portfolio owner's development focus. -->
+                    <p class="hero-subtitle">
+                        I build games and extensible software systems.
+                    </p>
+
+                    <!-- Provides additional context about
+                        technical interests and specializations. -->
+                    <p class="hero-description">
+                        Computer science developer specializing in gameplay programming,
+                        software architecture, artificial intelligence, and interactive experiences.
+                    </p>
+
+                    <!-- Groups the primary calls to action.
+
+                        Although these links visually resemble
+                        buttons, anchor elements are appropriate
+                        because they navigate to other webpages. -->
+                    <div class="hero-actions">
+
+                        <!-- Primary action directing visitors
+                            toward the project directory. -->
+                        <a href="projects.html" class="button button-primary">
+                            Explore My Projects
+                        </a>
+
+                        <!-- Secondary action directing visitors
+                            toward downloadable resumes. -->
+                        <a href="resumes.html" class="button button-secondary">
+                            View My Resumes
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Additional homepage sections will be added here
+            as development progresses. -->
 
     </main>
 
