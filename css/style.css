@@ -350,3 +350,163 @@ video {
         --container-padding: 16px;
     }
 }
+
+/* ==========================================================
+   10. WEBSITE HEADER AND NAVIGATION
+   ========================================================== */
+
+/* Styles the primary website header. */
+.site-header {
+
+    /* Sticky positioning allows the header to remain visible
+       at the top of the viewport while the user scrolls. */
+    position: sticky;
+    top: 0;
+
+    /* Controls the stacking order of overlapping elements.
+       A higher z-index keeps the header above page content. */
+    z-index: 100;
+
+    /* Applies the global background color and adds a subtle
+       border separating the header from the page content. */
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Controls the layout of the header's internal content. */
+.header-container {
+
+    /* Flexbox arranges child elements along a horizontal
+       or vertical axis.
+
+       By default, flexbox arranges elements horizontally. */
+    display: flex;
+
+    /* Vertically centers the branding and navigation. */
+    align-items: center;
+
+    /* Distributes available space between the branding
+       on the left and navigation links on the right. */
+    justify-content: space-between;
+
+    /* Maintains spacing between child elements. */
+    gap: var(--spacing-lg);
+
+    /* Adds vertical spacing inside the header. */
+    padding-block: var(--spacing-md);
+}
+
+
+/* ----------------------------------------------------------
+   WEBSITE BRANDING
+   ---------------------------------------------------------- */
+
+/* Styles the clickable website branding. */
+.site-brand {
+
+    /* Arranges the name and developer alias vertically. */
+    display: flex;
+    flex-direction: column;
+
+    /* Removes the default hyperlink underline. */
+    text-decoration: none;
+
+    /* Prevents the branding from wrapping onto multiple lines. */
+    white-space: nowrap;
+}
+
+/* Styles the primary professional name. */
+.brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+    color: var(--color-text-primary);
+}
+
+/* Applies the primary branding accent to the period
+   displayed after the professional name. */
+.brand-accent {
+    color: var(--color-primary);
+}
+
+/* Styles the secondary developer alias. */
+.brand-alias {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+}
+
+
+/* ----------------------------------------------------------
+   NAVIGATION LINKS
+   ---------------------------------------------------------- */
+
+/* Arranges navigation list items horizontally. */
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+
+    /* Removes default unordered list bullets and spacing. */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Defines the default appearance of navigation links. */
+.nav-link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+}
+
+/* Highlights navigation links when hovered over. */
+.nav-link:hover {
+    color: var(--color-text-primary);
+}
+
+/* Highlights the navigation link representing the current page.
+
+   Combining two class selectors without a space targets
+   elements that contain both classes. */
+.nav-link.active {
+    color: var(--color-primary-hover);
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE NAVIGATION
+   ---------------------------------------------------------- */
+
+/* Adjusts the header layout for tablets and mobile devices. */
+@media (max-width: 768px) {
+
+    /* Stacks the branding and navigation vertically
+       instead of positioning them side by side. */
+    .header-container {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+
+    /* Centers the branding text on smaller screens. */
+    .site-brand {
+        text-align: center;
+    }
+
+    /* Reduces spacing between navigation links.
+
+       flex-wrap allows links to move onto another row
+       if the available screen width becomes too small. */
+    .nav-list {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: var(--spacing-md);
+    }
+
+    /* Slightly reduces navigation text size on mobile. */
+    .nav-link {
+        font-size: 0.875rem;
+    }
+}

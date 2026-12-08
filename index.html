@@ -30,6 +30,66 @@
 <!-- Contains all visible content displayed on the webpage. -->
 <body>
 
+    <!-- ======================================================
+     WEBSITE HEADER AND NAVIGATION
+     ====================================================== -->
+
+    <!-- The header element contains the website's introductory
+        content and primary navigation. -->
+    <header class="site-header">
+
+        <!-- The container class limits the maximum content width.
+            The header-container class controls the arrangement
+            of the branding and navigation elements. -->
+        <div class="container header-container">
+
+            <!-- Branding link that returns visitors to the homepage.
+
+                A span is an inline element used to apply styling
+                to a specific portion of text without creating
+                a separate content block. -->
+            <a href="index.html" class="site-brand">
+                <span class="brand-name">Shelby Leggott<span class="brand-accent">.</span></span>
+                <span class="brand-alias">TheFatMoose</span>
+            </a>
+
+            <!-- The nav element identifies a collection of
+                navigation links for browsers and screen readers.
+
+                aria-label provides an accessible description
+                of this navigation section. -->
+            <nav class="site-nav" aria-label="Main navigation">
+
+                <!-- An unordered list groups the navigation links
+                    into a semantically meaningful collection. -->
+                <ul class="nav-list">
+
+                    <!-- aria-current identifies the currently
+                        displayed page for assistive technologies. -->
+                    <li>
+                        <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="projects.html" class="nav-link">Projects</a>
+                    </li>
+
+                    <li>
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+
+                    <li>
+                        <a href="resumes.html" class="nav-link">Resumes</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
     <!-- Main heading identifying the portfolio owner. -->
     <h1>Shelby Leggott</h1>
 
