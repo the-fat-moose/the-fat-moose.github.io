@@ -5,9 +5,10 @@
    Manages interactive functionality and dynamic behavior
    shared across the portfolio website.
 
-   Contents:
+    Contents:
     1. Dynamic Copyright Year
     2. Email Copy Functionality
+    3. Project Gallery Functionality
    ========================================================== */
 
 
@@ -136,3 +137,156 @@ function initializeEmailCopy() {
 
 // Initialize email copy functionality when the script executes.
 initializeEmailCopy();
+
+
+/* ==========================================================
+   3. PROJECT GALLERY FUNCTIONALITY
+   ========================================================== */
+
+/**
+ * Initializes interactive project gallery images and their
+ * associated enlarged image preview dialog.
+ *
+ * This functionality is shared across all individual project
+ * pages and automatically supports additional gallery images.
+ */
+function initializeProjectGallery() {
+
+    // Retrieve all interactive gallery image buttons.
+    // querySelectorAll returns a collection of matching elements.
+    const galleryButtons = document.querySelectorAll(".project-gallery-button");
+
+    // Retrieve the HTML elements required for the image preview.
+    const galleryDialog = document.getElementById("gallery-dialog");
+    const galleryDialogImage = document.getElementById("gallery-dialog-image");
+    const galleryDialogCaption = document.getElementById("gallery-dialog-caption");
+    const galleryDialogClose = document.getElementById("gallery-dialog-close");
+
+    // Verify that all required elements exist.
+    // This prevents errors on pages without a project gallery.
+    if (galleryButtons.length === 0 || galleryDialog === null || galleryDialogImage === null || galleryDialogCaption === null || galleryDialogClose === null) {
+        return;
+    }
+
+    // Store the gallery button that opened the image preview.
+    // This allows keyboard focus to be restored when it closes.
+    let activeGalleryButton = null;
+
+    // Store the body's previous overflow value so that its
+    // original scrolling behavior can be restored.
+    let previousBodyOverflow = "";
+
+    // Iterate through every gallery button on the current page.
+    galleryButtons.forEach(function (galleryButton) {
+
+        // Register a click event for the current gallery button.
+        galleryButton.addEventListener("click", function () {
+
+            // Retrieve the image contained within the button.
+            const selectedImage = galleryButton.querySelector("img");
+
+            // Retrieve the parent figure containing the image
+            // and its associated descriptive caption.
+            const galleryItem = galleryButton.closest(".project-gallery-item");
+
+            // Verify that the required image and figure exist.
+            if (selectedImage === null || galleryItem === null) {
+                return;
+            }
+
+            // Retrieve the caption associated with the selected image.
+            const selectedCaption = galleryItem.querySelector("figcaption");
+
+            // Remember which gallery button opened the dialog.
+            activeGalleryButton = galleryButton;
+
+            // Assign the selected image to the enlarged preview.
+            // currentSrc retrieves the image currently displayed
+            // by the browser, while src provides a fallback.
+            galleryDialogImage.src = selectedImage.currentSrc || selectedImage.src;
+
+            // Preserve the original alternative text for accessibility.
+            galleryDialogImage.alt = selectedImage.alt;
+
+            // Display the image's caption if one exists.
+            // Otherwise, use the image's alternative text.
+            if (selectedCaption !== null) {
+                galleryDialogCaption.textContent = selectedCaption.textContent.trim();
+            } else {
+                galleryDialogCaption.textContent = selectedImage.alt;
+            }
+
+            // Open the native HTML dialog as a modal.
+            // This prevents interaction with the underlying webpage.
+            galleryDialog.showModal();
+
+            // Store the current scrolling behavior before modifying it.
+            previousBodyOverflow = document.body.style.overflow;
+
+            // Prevent the underlying webpage from scrolling
+            // while the enlarged image preview is open.
+            document.body.style.overflow = "hidden";
+
+            // Move keyboard focus to the dialog's close button.
+            galleryDialogClose.focus();
+
+        });
+
+    });
+
+    // Close the image preview when the close button is clicked.
+    galleryDialogClose.addEventListener("click", function () {
+
+        galleryDialog.close();
+
+    });
+
+    // Detect clicks outside the visible dialog container.
+    galleryDialog.addEventListener("click", function (event) {
+
+        // Retrieve the position and dimensions of the dialog.
+        const dialogBounds = galleryDialog.getBoundingClientRect();
+
+        // Determine whether the click occurred outside
+        // the visible boundaries of the dialog.
+        const clickedOutside = event.clientX < dialogBounds.left || event.clientX > dialogBounds.right || event.clientY < dialogBounds.top || event.clientY > dialogBounds.bottom;
+
+        // Close the dialog when its surrounding backdrop is clicked.
+        if (event.target === galleryDialog && clickedOutside) {
+            galleryDialog.close();
+        }
+
+    });
+
+    // Execute cleanup whenever the dialog closes.
+    //
+    // This event also executes when the visitor presses Escape,
+    // which is handled automatically by the native dialog element.
+    galleryDialog.addEventListener("close", function () {
+
+        // Restore the webpage's original scrolling behavior.
+        document.body.style.overflow = previousBodyOverflow;
+
+        // Clear the previously displayed image and caption.
+        galleryDialogImage.removeAttribute("src");
+        galleryDialogImage.alt = "";
+        galleryDialogCaption.textContent = "";
+
+        // Return keyboard focus to the gallery button
+        // that originally opened the image preview.
+        if (activeGalleryButton !== null) {
+
+            activeGalleryButton.focus({ preventScroll: true });
+
+            // Clear the stored reference after restoring focus.
+            activeGalleryButton = null;
+
+        }
+
+    });
+
+}
+
+
+// Initialize project gallery functionality when the script executes.
+initializeProjectGallery();

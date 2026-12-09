@@ -25,7 +25,7 @@
    16. Projects directory
    17. About page
    18. Resumes page
-   19. Individual project pages (reserved)
+   19. Individual project pages
    20. Responsive media queries
    ========================================================== */
 
@@ -1928,10 +1928,631 @@ video {
 }
 
 /* ==========================================================
-   19. INDIVIDUAL PROJECT PAGES (RESERVED)
+   19. INDIVIDUAL PROJECT PAGES
    ========================================================== */
 
-/* Add project detail styles here when those pages are implemented. */
+
+/* ----------------------------------------------------------
+   PROJECT INTRODUCTION
+   ---------------------------------------------------------- */
+
+/* Reduces the space below the introduction because the
+   project hero media immediately follows this section. */
+.project-detail .page-intro {
+    padding-bottom: var(--spacing-xl);
+}
+
+/* Provides a navigation link back to the project directory. */
+.project-back-link {
+    display: inline-flex;
+    align-items: center;
+
+    margin-bottom: var(--spacing-xl);
+
+    color: var(--color-accent-soft);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+/* Provides visual feedback when hovering over the link. */
+.project-back-link:hover {
+    color: var(--color-accent-light);
+    text-decoration: underline;
+}
+
+/* Makes the link clearly visible during keyboard navigation. */
+.project-back-link:focus-visible {
+    outline: 2px solid var(--color-primary-hover);
+    outline-offset: 4px;
+}
+
+/* Removes unnecessary spacing below the introduction because
+   the parent section already provides sufficient padding. */
+.project-detail .page-intro .section-heading {
+    margin-bottom: 0;
+}
+
+/* Makes the development role and year slightly more prominent
+   than the metadata displayed on standard project cards. */
+.project-detail .page-intro .project-metadata {
+    color: var(--color-accent-soft);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* Separates the technology tags from the project description. */
+.project-detail .page-intro .project-tags {
+    margin-top: var(--spacing-sm);
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT HERO MEDIA
+   ---------------------------------------------------------- */
+
+/* Provides separation between the hero media and the
+   project facts section that follows it. */
+.project-hero {
+    padding-bottom: var(--spacing-2xl);
+}
+
+/* Creates a framed container for promotional artwork,
+   gameplay screenshots, and future gameplay trailers. */
+.project-hero-media {
+    margin: 0;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+
+    /* Prevents media from extending beyond rounded corners. */
+    overflow: hidden;
+}
+
+/* Displays the project artwork inside a consistent widescreen
+   presentation area without cropping the original image. */
+.project-hero-media img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    /* Preserves the complete image and its original proportions. */
+    object-fit: contain;
+
+    /* Provides a neutral background when the original image
+       does not match the widescreen aspect ratio. */
+    background-color: var(--color-background);
+}
+
+/* Displays a descriptive caption underneath the hero media. */
+.project-hero-media figcaption {
+    padding: var(--spacing-md);
+
+    border-top: 1px solid var(--color-card-border);
+
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* ----------------------------------------------------------
+   PROJECT DETAIL SECTIONS
+   ---------------------------------------------------------- */
+
+/* Provides consistent vertical separation between the
+   individual sections of a project case study. */
+.project-detail-section {
+    padding-bottom: var(--spacing-3xl);
+}
+
+/* Reduces the spacing between section headings and their
+   associated content compared to standard website sections. */
+.project-detail-section .section-heading {
+    margin-bottom: var(--spacing-lg);
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT FACTS
+   ---------------------------------------------------------- */
+
+/* Arranges project information into three equally sized
+   columns on desktop displays. */
+.project-facts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: var(--spacing-md);
+    margin: 0;
+}
+
+/* Creates an individual information card for each
+   project fact, such as the engine or development role. */
+.project-fact {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+
+    /* Allows grid items to shrink without overflowing. */
+    min-width: 0;
+}
+
+/* Styles the descriptive label within each fact card.
+
+   The dt element represents the term being described
+   within an HTML description list. */
+.project-fact dt {
+    color: var(--color-accent-soft);
+
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Styles the corresponding value within each fact card.
+
+   The dd element provides the description or value
+   associated with the preceding dt element. */
+.project-fact dd {
+    margin: 0;
+
+    color: var(--color-text-primary);
+
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    /* Prevents unusually long values from overflowing. */
+    overflow-wrap: anywhere;
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT CASE STUDY CONTENT
+   ---------------------------------------------------------- */
+
+/* Applies consistent typography and spacing to the main
+   written sections of each project case study.
+
+   Limiting the content width improves readability when
+   displaying longer technical explanations. */
+.project-overview-content,
+.project-contributions-content,
+.project-technical-content,
+.project-challenges-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-md);
+    max-width: 80ch;
+
+    color: var(--color-text-description);
+
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* Styles subsection headings used to organize individual
+   contributions, technical systems, and challenges. */
+.project-detail-section h3 {
+    color: var(--color-text-primary);
+
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Restores bullet points for lists within written case
+   study content without affecting technology tags or
+   other shared website components. */
+.project-overview-content ul,
+.project-contributions-content ul,
+.project-technical-content ul,
+.project-challenges-content ul {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-sm);
+    padding-left: var(--spacing-lg);
+
+    list-style: disc;
+}
+
+/* Uses the website accent color for bullet markers. */
+.project-overview-content li::marker,
+.project-contributions-content li::marker,
+.project-technical-content li::marker,
+.project-challenges-content li::marker {
+    color: var(--color-primary);
+}
+
+/* Emphasizes important terminology and accomplishments
+   within written technical explanations. */
+.project-detail-section strong {
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   TEMPORARY PLACEHOLDER CONTENT
+   ---------------------------------------------------------- */
+
+/* Visually distinguishes unfinished content from finalized
+   project descriptions during website development.
+
+   Placeholder elements will be replaced with actual
+   project content before each page is finalized. */
+.project-placeholder {
+    padding: var(--spacing-lg);
+
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-card-border);
+    border-radius: var(--radius-md);
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.9375rem;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+/* ----------------------------------------------------------
+   PROJECT GALLERY
+   ---------------------------------------------------------- */
+
+/* Arranges gallery images into three equally sized columns
+   on desktop displays. */
+.project-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: var(--spacing-lg);
+}
+
+/* Creates a framed container for each gallery image
+   and its associated caption. */
+.project-gallery-item {
+    margin: 0;
+    min-width: 0;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+
+    overflow: hidden;
+}
+
+/* Makes the entire gallery image an interactive button
+   without displaying default browser button styling. */
+.project-gallery-button {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    padding: 0;
+
+    background-color: transparent;
+    border: none;
+
+    cursor: zoom-in;
+}
+
+/* Displays gallery images within a consistent widescreen
+   area while preserving their original proportions. */
+.project-gallery-button img {
+    display: block;
+
+    width: 100%;
+    aspect-ratio: 16 / 9;
+
+    object-fit: contain;
+    background-color: var(--color-background);
+}
+
+/* Displays an overlay indicating that the image
+   can be opened in an enlarged preview. */
+.project-gallery-overlay {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgba(0, 0, 0, 0.65);
+    color: #ffffff;
+
+    font-size: 0.9375rem;
+    font-weight: 600;
+
+    /* Hides the overlay until the image is interacted with. */
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+}
+
+/* Reveals the overlay when hovering over an image
+   or navigating to it using the keyboard. */
+.project-gallery-button:hover .project-gallery-overlay,
+.project-gallery-button:focus-visible .project-gallery-overlay {
+    opacity: 1;
+}
+
+/* Provides a visible keyboard focus indicator. */
+.project-gallery-button:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -3px;
+}
+
+/* Displays descriptive information below each image. */
+.project-gallery-item figcaption {
+    padding: var(--spacing-md);
+
+    border-top: 1px solid var(--color-card-border);
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.875rem;
+    line-height: 1.6;
+}
+
+
+/* ----------------------------------------------------------
+   GALLERY IMAGE PREVIEW
+   ---------------------------------------------------------- */
+
+/* Creates a centered modal container for enlarged images. */
+.gallery-dialog {
+    width: min(1100px, 92vw);
+    max-height: 90vh;
+
+    margin: auto;
+    padding: 0;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+
+    color: var(--color-text-primary);
+
+    overflow: auto;
+}
+
+/* Darkens the webpage behind the open image preview. */
+.gallery-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+/* Contains the enlarged image, caption, and close button. */
+.gallery-dialog-content {
+    position: relative;
+
+    padding: var(--spacing-lg);
+    padding-top: 64px;
+}
+
+/* Positions the close button in the upper-right corner
+   of the image preview. */
+.gallery-dialog-close {
+    position: absolute;
+
+    top: var(--spacing-sm);
+    right: var(--spacing-sm);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: 50%;
+
+    color: var(--color-text-primary);
+
+    font-size: 1.75rem;
+    line-height: 1;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Highlights the close button during mouse interaction. */
+.gallery-dialog-close:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+/* Provides a visible keyboard focus indicator. */
+.gallery-dialog-close:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+}
+
+/* Enlarges the selected image while ensuring that
+   it remains within the available viewport space. */
+.gallery-dialog-image {
+    display: block;
+
+    width: 100%;
+    max-height: 70vh;
+
+    object-fit: contain;
+}
+
+/* Displays the selected image's descriptive caption. */
+.gallery-dialog-caption {
+    margin-top: var(--spacing-md);
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ----------------------------------------------------------
+   PROJECT DOCUMENTATION
+   ---------------------------------------------------------- */
+
+/* Reuses the existing resume card layout while reducing
+   internal spacing for supplementary project documents. */
+.project-document-card {
+    padding: var(--spacing-lg);
+    gap: var(--spacing-md);
+}
+
+/* Uses a smaller document icon because project documents
+   are supplementary to the primary case study content. */
+.project-document-card .resume-icon {
+    width: 56px;
+    height: 56px;
+}
+
+/* Scales the SVG to match its smaller icon container. */
+.project-document-card .resume-icon svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* Reduces the document title size compared to resume cards. */
+.project-document-card .resume-title {
+    font-size: 1.25rem;
+}
+
+/* Uses slightly smaller descriptive text to create
+   a more compact documentation card. */
+.project-document-card .resume-description {
+    font-size: 0.9375rem;
+}
+
+/* Allows the document action buttons to remain side by side
+   at smaller widths before wrapping becomes necessary. */
+.project-document-card .resume-actions .button {
+    flex-basis: 120px;
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT EXTERNAL LINKS
+   ---------------------------------------------------------- */
+
+/* Arranges external platform cards vertically. */
+.project-links-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-md);
+}
+
+/* Arranges the platform icon, description, and navigation
+   button horizontally within a shared card container. */
+.project-external-card {
+    display: flex;
+    align-items: center;
+
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+}
+
+/* Creates a consistent square container for platform icons. */
+.project-external-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    /* Prevents the icon from shrinking when the
+       descriptive content requires additional space. */
+    flex-shrink: 0;
+
+    background-color: var(--color-tag-surface);
+    border: 1px solid var(--color-tag-border);
+    border-radius: var(--radius-lg);
+
+    color: var(--color-accent-soft);
+}
+
+/* Controls the size of each inline SVG platform icon. */
+.project-external-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Arranges the platform heading and description vertically.
+
+   The flex property allows this content to occupy the
+   remaining space between the icon and navigation button. */
+.project-external-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: var(--spacing-xs);
+}
+
+/* Styles the description of each external resource. */
+.project-external-content p {
+    color: var(--color-text-secondary);
+
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+
+/* Prevents external navigation buttons from shrinking
+   or wrapping unnecessarily on desktop displays. */
+.project-external-card .button {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+
+/* ----------------------------------------------------------
+   UNAVAILABLE PROJECT RESOURCES
+   ---------------------------------------------------------- */
+
+/* Visually distinguishes unpublished resources from
+   working links and available downloadable documents. */
+.project-detail .button:disabled {
+    background-color: var(--color-surface-elevated);
+    border-color: var(--color-card-border);
+
+    color: var(--color-text-secondary);
+
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* Prevents disabled buttons from displaying the
+   animated hover effects of interactive buttons. */
+.project-detail .button:disabled:hover {
+    transform: none;
+}
+
 
 /* ==========================================================
    20. RESPONSIVE MEDIA QUERIES
@@ -1965,6 +2586,27 @@ video {
     /* Reduces horizontal button padding on tablet displays
        to provide additional space for longer button labels. */
     .resume-actions .button {
+        padding-inline: var(--spacing-md);
+    }
+
+    /* ---- Individual project pages ---- */
+
+    /* Reduces the project facts and gallery grids to two
+    columns on tablet-sized displays. */
+    .project-facts-grid,
+    .project-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Reduces internal spacing within external link cards
+    to accommodate narrower displays. */
+    .project-external-card {
+        gap: var(--spacing-md);
+    }
+
+    /* Reduces horizontal button padding to preserve
+    the horizontal external link card layout. */
+    .project-external-card .button {
         padding-inline: var(--spacing-md);
     }
 }
@@ -2350,6 +2992,109 @@ video {
     .resume-description {
         font-size: 0.9375rem;
     }
+
+    /* ---- Individual project pages ---- */
+
+    /* Reduces spacing beneath the project introduction. */
+    .project-detail .page-intro {
+        padding-bottom: var(--spacing-lg);
+    }
+
+    /* Reduces spacing beneath the Back to Projects link. */
+    .project-back-link {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    /* Reduces spacing beneath the hero media. */
+    .project-hero {
+        padding-bottom: var(--spacing-xl);
+    }
+
+    /* Reduces vertical spacing between case study sections
+    to maintain a comfortable mobile reading experience. */
+    .project-detail-section {
+        padding-bottom: var(--spacing-2xl);
+    }
+
+    /* Stacks project facts and gallery images into
+    a single column on mobile displays. */
+    .project-facts-grid,
+    .project-gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-md);
+    }
+
+    /* Reduces internal spacing within project fact cards. */
+    .project-fact {
+        padding: var(--spacing-md);
+    }
+
+    /* Slightly reduces the size of project fact values. */
+    .project-fact dd {
+        font-size: 1rem;
+    }
+
+    /* Reduces subsection heading sizes for mobile readability. */
+    .project-detail-section h3 {
+        font-size: 1.125rem;
+    }
+
+    /* Maintains comfortable spacing between written
+    case study paragraphs and subsection headings. */
+    .project-overview-content,
+    .project-contributions-content,
+    .project-technical-content,
+    .project-challenges-content {
+        gap: var(--spacing-md);
+        line-height: 1.7;
+    }
+
+    /* Allows the external navigation button to move
+    beneath the platform icon and description. */
+    .project-external-card {
+        flex-wrap: wrap;
+        align-items: flex-start;
+
+        padding: var(--spacing-md);
+    }
+
+    /* Allows the platform description to occupy the
+    remaining space beside its icon. */
+    .project-external-content {
+        flex: 1 1 0;
+    }
+
+    /* Reduces the size of external platform icons. */
+    .project-external-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    /* Scales the SVG to match its smaller container. */
+    .project-external-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    /* Places the external navigation button on its
+    own row beneath the platform information. */
+    .project-external-card .button {
+        flex: 0 0 100%;
+        white-space: normal;
+    }
+
+    /* Reduces padding within the enlarged image preview
+    while preserving space for the close button. */
+    .gallery-dialog-content {
+        padding: var(--spacing-md);
+        padding-top: 64px;
+    }
+
+    /* Prevents enlarged images from occupying too much
+    vertical space on smaller displays. */
+    .gallery-dialog-image {
+        max-height: 65vh;
+    }
 }
 
 @media (max-width: 480px) {
@@ -2399,6 +3144,41 @@ video {
     .resume-actions .button {
         flex: 0 0 auto;
         width: 100%;
+    }
+
+    /* ---- Individual project pages ---- */
+
+    /* Overrides the documentation buttons' horizontal
+    flex basis when the buttons are stacked vertically.
+
+    This more specific selector prevents the desktop
+    documentation styling from creating tall buttons. */
+    .project-document-card .resume-actions .button {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    /* Reduces the documentation card's internal padding
+    to preserve available space on narrow displays. */
+    .project-document-card {
+        padding: var(--spacing-md);
+    }
+
+    /* Reduces caption padding on narrow displays. */
+    .project-hero-media figcaption,
+    .project-gallery-item figcaption {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    /* Allows the enlarged image preview to occupy
+    most of the available mobile screen width. */
+    .gallery-dialog {
+        width: 94vw;
+    }
+
+    /* Reduces the image preview caption size slightly. */
+    .gallery-dialog-caption {
+        font-size: 0.875rem;
     }
 }
 
