@@ -24,7 +24,7 @@
    15. Homepage
    16. Projects directory
    17. About page
-   18. Resumes page (reserved)
+   18. Resumes page
    19. Individual project pages (reserved)
    20. Responsive media queries
    ========================================================== */
@@ -1777,10 +1777,155 @@ video {
 }
 
 /* ==========================================================
-   18. RESUMES PAGE (RESERVED)
+   18. RESUMES PAGE
    ========================================================== */
 
-/* Add page-specific styles here when the Resumes page is implemented. */
+/* Provides spacing beneath the resume cards.
+
+   Top spacing is already provided by the shared
+   page introduction section. */
+.resumes-section {
+    padding-bottom: var(--spacing-4xl);
+}
+
+
+/* ----------------------------------------------------------
+   RESUME GRID
+   ---------------------------------------------------------- */
+
+/* Arranges both resume cards into two equally sized columns.
+
+   minmax(0, 1fr) allows each column to shrink without
+   overflowing its parent container.
+
+   Stretch alignment ensures both cards have equal heights. */
+.resumes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: var(--spacing-lg);
+}
+
+
+/* ----------------------------------------------------------
+   RESUME CARDS
+   ---------------------------------------------------------- */
+
+/* Defines the shared appearance of both resume cards. */
+.resume-card {
+
+    /* Arranges card elements vertically. */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-lg);
+
+    /* Reuses the website's existing card design variables. */
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+
+    /* Provides comfortable spacing around the card content. */
+    padding: var(--spacing-xl);
+
+    /* Allows the card to shrink within its grid column. */
+    min-width: 0;
+}
+
+
+/* ----------------------------------------------------------
+   DOCUMENT ICONS
+   ---------------------------------------------------------- */
+
+/* Creates a square container for the document icon.
+
+   Reuses the visual design established by the
+   trophy icon on the About page. */
+.resume-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+
+    background-color: var(--color-tag-surface);
+    border: 1px solid var(--color-tag-border);
+    border-radius: var(--radius-lg);
+
+    color: var(--color-accent-soft);
+}
+
+/* Controls the dimensions of the inline SVG document icon. */
+.resume-icon svg {
+    width: 40px;
+    height: 40px;
+}
+
+
+/* ----------------------------------------------------------
+   RESUME CONTENT
+   ---------------------------------------------------------- */
+
+/* Styles the professional focus heading within each card.
+
+   Overrides the global h2 size to better suit
+   the dimensions of the resume cards. */
+.resume-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+/* Styles the paragraph describing each resume's focus. */
+.resume-description {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+
+/* Displays the document format using the website's
+   existing technical typography.
+
+   The automatic top margin consumes remaining vertical
+   space, keeping the document labels and action buttons
+   aligned across cards with different description lengths. */
+.resume-format {
+    margin-top: auto;
+
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-accent-soft);
+
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+
+/* ----------------------------------------------------------
+   RESUME ACTIONS
+   ---------------------------------------------------------- */
+
+/* Arranges the download and view buttons horizontally.
+
+   Flex-wrap allows the buttons to move onto separate
+   rows when insufficient horizontal space is available. */
+.resume-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    width: 100%;
+}
+
+/* Distributes available space equally between both buttons.
+
+   The flex-basis establishes a preferred starting width
+   before the buttons grow or wrap onto additional rows. */
+.resume-actions .button {
+    flex: 1 1 160px;
+}
 
 /* ==========================================================
    19. INDIVIDUAL PROJECT PAGES (RESERVED)
@@ -1807,6 +1952,20 @@ video {
     .about-hero-container {
         grid-template-columns: 1fr 280px;
         gap: 40px;
+    }
+
+    /* ---- Resumes page ---- */
+
+    /* Reduces internal card padding while maintaining
+       the two-column layout on tablet displays. */
+    .resume-card {
+        padding: var(--spacing-lg);
+    }
+
+    /* Reduces horizontal button padding on tablet displays
+       to provide additional space for longer button labels. */
+    .resume-actions .button {
+        padding-inline: var(--spacing-md);
     }
 }
 
@@ -2150,6 +2309,47 @@ video {
     .award-description {
         font-size: 0.9375rem;
     }
+
+    /* ---- Resumes page ---- */
+
+    /* Reduces the spacing beneath the resume cards. */
+    .resumes-section {
+        padding-bottom: var(--spacing-3xl);
+    }
+
+    /* Stacks the resume cards into a single column. */
+    .resumes-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--spacing-md);
+    }
+
+    /* Reduces internal spacing on smaller displays. */
+    .resume-card {
+        padding: var(--spacing-lg);
+        gap: var(--spacing-md);
+    }
+
+    /* Reduces the document icon container size. */
+    .resume-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    /* Adjusts the SVG to fit its smaller container. */
+    .resume-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Maintains an appropriate heading size on mobile. */
+    .resume-title {
+        font-size: 1.5rem;
+    }
+
+    /* Adjusts description sizing for mobile readability. */
+    .resume-description {
+        font-size: 0.9375rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -2185,6 +2385,20 @@ video {
 
     .copy-status:empty {
         margin-top: calc(-1 * var(--spacing-md));
+    }
+
+    /* ---- Resume actions ---- */
+
+    /* Stacks the resume buttons vertically on narrow screens. */
+    .resume-actions {
+        flex-direction: column;
+    }
+
+    /* Gives both buttons equal widths and restores their
+       natural heights within the vertical Flexbox layout. */
+    .resume-actions .button {
+        flex: 0 0 auto;
+        width: 100%;
     }
 }
 

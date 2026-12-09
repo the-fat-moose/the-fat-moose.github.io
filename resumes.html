@@ -1,6 +1,454 @@
-<!--
-    RESUMES PAGE
+<!DOCTYPE html>
 
-    This page will provide access to downloadable versions
-    of my Game Development and Software Engineering resumes.
--->
+<!-- Defines the root HTML element and specifies English as the document language. -->
+<html lang="en">
+
+<!-- Contains document metadata and references to external resources. -->
+<head>
+
+    <!-- Sets the character encoding to support standard and special characters. -->
+    <meta charset="UTF-8">
+
+    <!-- Allows the website to scale correctly on mobile devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Provides a page-specific description for search engines. -->
+    <meta name="description" content="View and download Shelby Leggott's Game Development and Software Engineering resumes.">
+
+    <!-- Sets the title displayed in the browser tab. -->
+    <title>Resumes | Shelby Leggott</title>
+
+    <!-- Links the shared CSS stylesheet responsible for website styling. -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Links the shared JavaScript file.
+         The defer attribute ensures the HTML is parsed before execution. -->
+    <script src="js/main.js" defer></script>
+
+</head>
+
+<!-- Contains all visible content displayed on the webpage. -->
+<body>
+
+    <!-- ======================================================
+         WEBSITE HEADER AND NAVIGATION
+         ====================================================== -->
+
+    <!-- Contains the website branding and primary navigation.
+         CSS keeps this header visible while scrolling. -->
+    <header class="site-header">
+
+        <!-- Limits the content width and arranges the branding
+             and navigation using Flexbox. -->
+        <div class="container header-container">
+
+            <!-- Clickable branding that returns visitors to the homepage.
+
+                 Span elements allow individual portions of text
+                 to receive their own CSS styling. -->
+            <a href="index.html" class="site-brand">
+                <span class="brand-name">Shelby Leggott<span class="brand-accent">.</span></span>
+                <span class="brand-alias">TheFatMoose</span>
+            </a>
+
+            <!-- Identifies the primary navigation section.
+                 aria-label provides a description for screen readers. -->
+            <nav class="site-nav" aria-label="Main navigation">
+
+                <!-- An unordered list groups the navigation links. -->
+                <ul class="nav-list">
+
+                    <!-- Links to the homepage. -->
+                    <li>
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <!-- Links to the project directory. -->
+                    <li>
+                        <a href="projects.html" class="nav-link">Projects</a>
+                    </li>
+
+                    <!-- Links to the About page. -->
+                    <li>
+                        <a href="about.html" class="nav-link">About</a>
+                    </li>
+
+                    <!-- The active class highlights the current page.
+                         aria-current communicates this to assistive technologies. -->
+                    <li>
+                        <a href="resumes.html" class="nav-link active" aria-current="page">Resumes</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- ======================================================
+         MAIN PAGE CONTENT
+         ====================================================== -->
+
+    <!-- Contains the primary content of the Resumes page.
+
+        The site-main class allows this section to occupy
+        the remaining space between the header and footer. -->
+    <main class="site-main">
+
+        <!-- ======================================================
+            RESUMES PAGE INTRODUCTION
+            ====================================================== -->
+
+        <!-- Reuses the shared secondary page introduction styling. -->
+        <section class="page-intro">
+            <div class="container">
+
+                <!-- Arranges the label, heading, and description vertically. -->
+                <div class="section-heading">
+
+                    <!-- Identifies the purpose of this page. -->
+                    <p class="section-label">Career Documents</p>
+
+                    <!-- Displays the primary page heading with our branding accent. -->
+                    <h1>My Resumes<span class="text-accent">.</span></h1>
+
+                    <!-- Introduces the two available professional resumes. -->
+                    <p class="section-description">
+                        Explore my professional experience, technical skills,
+                        and qualifications through my Game Development and
+                        Software Engineering resumes.
+                    </p>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================
+             RESUME CARDS SECTION
+             ====================================================== -->
+
+        <!-- Contains the two resume cards and their PDF links. -->
+        <section class="resumes-section" aria-label="Available resumes">
+            <div class="container">
+
+                <!-- Arranges the resume cards into a responsive grid.
+                    CSS will control the number of columns based on screen size. -->
+                <div class="resumes-grid">
+
+                    <!-- ======================================================
+                        GAME DEVELOPMENT RESUME
+                        ====================================================== -->
+
+                    <!-- Contains information and PDF links for my game development resume. -->
+                    <article class="resume-card">
+
+                        <!-- Displays a decorative document icon.
+                            aria-hidden prevents screen readers from announcing the icon. -->
+                        <div class="resume-icon" aria-hidden="true">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <path d="M14 2v6h6"/>
+                                <path d="M8 13h8"/>
+                                <path d="M8 17h8"/>
+                            </svg>
+                        </div>
+
+                        <!-- Identifies the professional focus of this resume. -->
+                        <h2 class="resume-title">Game Development</h2>
+
+                        <!-- Summarizes the qualifications emphasized in this resume. -->
+                        <p class="resume-description">
+                            Focused on gameplay programming, game AI, interactive
+                            systems, technical leadership, and game development
+                            experience using Unity and C#.
+                        </p>
+
+                        <!-- Identifies the document's file format. -->
+                        <p class="resume-format">PDF Document</p>
+
+                        <!-- Groups the available document actions. -->
+                        <div class="resume-actions">
+
+                            <!-- The download attribute instructs the browser to
+                                download the PDF instead of navigating to it. -->
+                            <a href="assets/resumes/Shelby_Leggott_Game_Development_Resume.pdf" class="button button-primary" download>
+                                Download Resume
+                            </a>
+
+                            <!-- Opens the PDF in a separate browser tab, allowing
+                                visitors to view the resume without leaving the website. -->
+                            <a href="assets/resumes/Shelby_Leggott_Game_Development_Resume.pdf" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+                                View Resume
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- ======================================================
+                        SOFTWARE ENGINEERING RESUME
+                        ====================================================== -->
+
+                    <!-- Contains information and PDF links for my software engineering resume. -->
+                    <article class="resume-card">
+
+                        <!-- Reuses the decorative document icon for visual consistency. -->
+                        <div class="resume-icon" aria-hidden="true">
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.5"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <path d="M14 2v6h6"/>
+                                <path d="M8 13h8"/>
+                                <path d="M8 17h8"/>
+                            </svg>
+                        </div>
+
+                        <!-- Identifies the professional focus of this resume. -->
+                        <h2 class="resume-title">Software Engineering</h2>
+
+                        <!-- Summarizes the qualifications emphasized in this resume. -->
+                        <p class="resume-description">
+                            Focused on software architecture, object-oriented
+                            programming, algorithms, systems integration,
+                            process automation, and enterprise IT experience.
+                        </p>
+
+                        <!-- Identifies the document's file format. -->
+                        <p class="resume-format">PDF Document</p>
+
+                        <!-- Groups the available document actions. -->
+                        <div class="resume-actions">
+
+                            <!-- Downloads the software engineering resume. -->
+                            <a href="assets/resumes/Shelby_Leggott_Software_Engineering_Resume.pdf" class="button button-primary" download>
+                                Download Resume
+                            </a>
+
+                            <!-- Opens the software engineering resume in a new tab. -->
+                            <a href="assets/resumes/Shelby_Leggott_Software_Engineering_Resume.pdf" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+                                View Resume
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ======================================================
+            CONTACT CALL TO ACTION SECTION
+            ====================================================== -->
+
+        <!-- Encourages visitors to initiate professional contact
+            after reviewing my professional qualifications. -->
+        <section class="contact-section" aria-labelledby="contact-title">
+
+            <!-- Maintains consistent alignment with other page sections. -->
+            <div class="container">
+
+                <!-- Reuses the contact panel styling from the homepage. -->
+                <div class="contact-panel">
+
+                    <!-- Reuses the shared section label styling. -->
+                    <p class="section-label">Get in Touch</p>
+
+                    <!-- Identifies the primary heading of the contact section. -->
+                    <h2 id="contact-title">
+                        Let's Connect<span class="text-accent">.</span>
+                    </h2>
+
+                    <!-- Communicates my professional interests and
+                        willingness to connect with other developers. -->
+                    <p class="contact-description">
+                        I'm always interested in new opportunities,
+                        collaborative projects, and connecting with others
+                        in game development and software engineering.
+                    </p>
+
+                    <!-- Communicates my location and relocation flexibility. -->
+                    <p class="contact-location">
+                        Based in North Carolina &middot; Open to relocation
+                    </p>
+
+                    <!-- Groups the primary professional calls to action. -->
+                    <div class="contact-actions">
+
+                        <!-- Opens the visitor's default email application. -->
+                        <a href="mailto:shelby.leggott@gmail.com" class="button button-secondary">
+                            Contact Me
+                        </a>
+
+                        <!-- Opens my LinkedIn profile in a separate browser tab.
+
+                            The rel attribute provides additional security
+                            and privacy when opening external websites. -->
+                        <a href="https://www.linkedin.com/in/shelby-leggott/" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+                            Connect on LinkedIn
+                        </a>
+
+                    </div>
+
+                    <!-- Provides an alternative contact method for visitors
+                        without a configured default email application. -->
+                    <div class="contact-email">
+
+                        <!-- Displays the email address as selectable text.
+
+                            The existing JavaScript uses this ID to retrieve
+                            the email address for clipboard operations. -->
+                        <span id="contact-email-address">
+                            shelby.leggott@gmail.com
+                        </span>
+
+                        <!-- Reuses the existing JavaScript clipboard functionality. -->
+                        <button type="button" id="copy-email-button" class="copy-button">
+                            Copy Email
+                        </button>
+
+                    </div>
+
+                    <!-- Communicates clipboard operation results to visitors
+                        and announces updates to assistive technologies. -->
+                    <p id="copy-email-status" class="copy-status" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================
+         WEBSITE FOOTER
+         ====================================================== -->
+
+    <!-- Contains professional links, copyright information,
+         and website development credits. -->
+    <footer class="site-footer">
+
+        <!-- Maintains consistent alignment with the rest of the website. -->
+        <div class="container">
+
+            <!-- Arranges the branding and professional links
+                 into separate sections using Flexbox. -->
+            <div class="footer-content">
+
+                <!-- FOOTER BRANDING -->
+
+                <!-- Contains professional identification and branding. -->
+                <div class="footer-brand">
+
+                    <!-- Reuses the header branding classes to maintain
+                         a consistent appearance throughout the website. -->
+                    <a href="index.html" class="site-brand">
+                        <span class="brand-name">Shelby Leggott<span class="brand-accent">.</span></span>
+                        <span class="brand-alias">TheFatMoose</span>
+                    </a>
+
+                    <!-- Brief description of professional roles. -->
+                    <p class="footer-tagline">
+                        Game Developer | Software Developer
+                    </p>
+
+                </div>
+
+
+                <!-- PROFESSIONAL LINKS -->
+
+                <!-- Groups external professional profiles. -->
+                <div class="footer-connect">
+
+                    <!-- Heading identifying the professional links section. -->
+                    <h2 class="footer-heading">Connect</h2>
+
+                    <!-- External links use target="_blank" to open
+                         their destinations in a new browser tab.
+
+                         rel="noopener noreferrer" prevents external
+                         websites from accessing the original browser
+                         window and suppresses referrer information. -->
+                    <ul class="footer-links">
+
+                        <!-- Professional GitHub profile. -->
+                        <li>
+                            <a href="https://github.com/the-fat-moose" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </li>
+
+                        <!-- Professional LinkedIn profile. -->
+                        <li>
+                            <a href="https://www.linkedin.com/in/shelby-leggott/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </li>
+
+                        <!-- Professional YouTube channel. -->
+                        <li>
+                            <a href="https://www.youtube.com/@TheFatMooseDev" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        </li>
+
+                        <!-- itch.io game development profile. -->
+                        <li>
+                            <a href="https://slleggott.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+                        </li>
+
+                        <!-- The mailto protocol opens the visitor's
+                             default email application with the
+                             recipient address already populated. -->
+                        <li>
+                            <a href="mailto:shelby.leggott@gmail.com">Email</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- COPYRIGHT AND DEVELOPMENT CREDITS -->
+
+            <!-- Contains supplementary footer information. -->
+            <div class="footer-bottom">
+
+                <!-- The &copy; HTML entity displays the copyright symbol.
+
+                     JavaScript locates the copyright-year element
+                     using its unique ID and updates its displayed
+                     value to the current calendar year. -->
+                <p>&copy; <span id="copyright-year">2026</span> Shelby Leggott. All rights reserved.</p>
+
+                <!-- Identifies the technologies used to build the website. -->
+                <p>Built with HTML, CSS, and JavaScript.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
