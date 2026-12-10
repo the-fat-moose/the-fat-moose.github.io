@@ -1,0 +1,22 @@
+{
+    "id": "opposites-attract",
+    "title": "Opposites Attract",
+    "role": "Head Programmer",
+    "year": "2022",
+    "description": "A cooperative puzzle platformer featuring magnetic attraction and repulsion, player movement, and physics-based puzzles. Awarded first place at the 2022 ECGC Wake Tech Showcase.",
+    "thumbnail": {
+        "src": "../assets/images/projects/opposites-attract.png",
+        "alt": "Opposites Attract promotional artwork"
+    },
+    "technologies": [
+        "Unity",
+        "C#",
+        "Gameplay Programming",
+        "Physics"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/opposites-attract.png",
+        "alt": "Opposites Attract promotional artwork"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "id": "grand-hanma-loading-bay",
+    "title": "Grand Hanma Loading Bay",
+    "role": "Level Designer",
+    "year": "2022",
+    "description": "A science fiction environment developed in Unreal Engine 5, showcasing level design, environmental composition, atmospheric lighting, particle effects, and cinematic presentation.",
+    "thumbnail": {
+        "src": "../assets/images/projects/grand-hanma-loading-bay.png",
+        "alt": "Grand Hanma Loading Bay spacecraft within an atmospheric environment"
+    },
+    "technologies": [
+        "Unreal Engine 5",
+        "Level Design",
+        "Environment Design",
+        "Cinematics"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/grand-hanma-loading-bay.png",
+        "alt": "Grand Hanma Loading Bay spacecraft within an atmospheric environment"
+    }
+}

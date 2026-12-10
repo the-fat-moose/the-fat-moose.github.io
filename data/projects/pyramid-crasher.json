@@ -1,0 +1,22 @@
+{
+    "id": "pyramid-crasher",
+    "title": "Pyramid Crasher",
+    "role": "Independent Developer",
+    "year": "2023",
+    "description": "An independently developed mobile dungeon crawler featuring touch-based controls, eight-directional movement, shooting mechanics, collectible pickups, and original pixel artwork.",
+    "thumbnail": {
+        "src": "../assets/images/projects/pyramid-crasher.png",
+        "alt": "Pyramid Crasher title and pixel art skull icon"
+    },
+    "technologies": [
+        "Unity",
+        "C#",
+        "Mobile Development",
+        "Gameplay Programming"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/pyramid-crasher.png",
+        "alt": "Pyramid Crasher title and pixel art skull icon"
+    }
+}

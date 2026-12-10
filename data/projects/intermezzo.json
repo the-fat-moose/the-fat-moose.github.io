@@ -1,0 +1,99 @@
+{
+    "id": "intermezzo",
+    "title": "Intermezzo",
+    "role": "Independent Developer",
+    "year": "2026",
+    "description": "A strategy game combining chess, arcade gameplay, and deckbuilding.",
+    "thumbnail": {
+        "src": "../assets/images/projects/intermezzo.png",
+        "alt": "Intermezzo promotional artwork"
+    },
+    "technologies": [
+        "Unity",
+        "C#",
+        "Gameplay Programming"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/intermezzo.png",
+        "alt": "Intermezzo promotional artwork",
+        "caption": "Intermezzo promotional artwork."
+    },
+    "facts": [
+        {
+            "label": "Engine",
+            "value": "Unity"
+        },
+        {
+            "label": "Language",
+            "value": "C#"
+        },
+        {
+            "label": "Team Size",
+            "value": "Solo Developer"
+        }
+    ],
+    "overview": [
+        {
+            "type": "paragraph",
+            "text": "Project overview coming soon."
+        }
+    ],
+    "contributions": [
+        {
+            "type": "paragraph",
+            "text": "Individual contributions coming soon."
+        }
+    ],
+    "technicalHighlights": [
+        {
+            "type": "paragraph",
+            "text": "Technical highlights coming soon."
+        }
+    ],
+    "challenges": [
+        {
+            "type": "paragraph",
+            "text": "Development challenges and solutions coming soon."
+        }
+    ],
+    "gallery": [
+        {
+            "src": "../assets/images/projects/intermezzo.png",
+            "alt": "Intermezzo promotional artwork",
+            "caption": "Intermezzo promotional artwork."
+        }
+    ],
+    "documents": [
+        {
+            "title": "Game Design Document",
+            "description": "Explore the game's design objectives, core gameplay loop, mechanics, progression systems, and overall project scope.",
+            "icon": "file-text",
+            "format": "PDF Document",
+            "src": null
+        },
+        {
+            "title": "Technical Design Document",
+            "description": "Explore the game's software architecture, system interactions, technical challenges, and implementation decisions.",
+            "icon": "file-code",
+            "format": "PDF Document",
+            "src": null
+        }
+    ],
+    "links": [
+        {
+            "title": "GitHub",
+            "description": "Explore public-facing technical documentation, software architecture, and selected source code examples.",
+            "icon": "github",
+            "buttonText": "View Repository",
+            "url": null
+        },
+        {
+            "title": "YouTube",
+            "description": "Watch gameplay footage and demonstrations of Intermezzo's implemented mechanics and systems.",
+            "icon": "youtube",
+            "buttonText": "Watch Video",
+            "url": null
+        }
+    ]
+}

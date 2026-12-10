@@ -1,0 +1,22 @@
+{
+    "id": "warden-protocol",
+    "title": "Warden Protocol",
+    "role": "Independent Developer",
+    "year": "2026",
+    "description": "A first-person stealth horror game featuring custom A* pathfinding, finite state machines, enemy perception, and dynamic player pursuit behavior.",
+    "thumbnail": {
+        "src": "../assets/images/projects/warden-protocol.png",
+        "alt": "Warden Protocol title beside a robotic enemy with glowing red eyes"
+    },
+    "technologies": [
+        "Unity",
+        "C#",
+        "Game AI",
+        "Pathfinding"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/warden-protocol.png",
+        "alt": "Warden Protocol title beside a robotic enemy with glowing red eyes"
+    }
+}

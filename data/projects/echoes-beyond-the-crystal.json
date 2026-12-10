@@ -1,0 +1,21 @@
+{
+    "id": "echoes-beyond-the-crystal",
+    "title": "Echoes Beyond the Crystal",
+    "role": "Gameplay & Systems Programmer",
+    "year": "2026",
+    "description": "A third-person dark fantasy action game featuring reusable enemy architecture, boss encounters, inventory systems, checkpoints, and persistent save data.",
+    "thumbnail": {
+        "src": "../assets/images/projects/echoes-beyond-the-crystal.jpg",
+        "alt": "Echoes Beyond the Crystal game thumbnail"
+    },
+    "technologies": [
+        "Unity",
+        "C#",
+        "Gameplay Systems"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/echoes-beyond-the-crystal.jpg",
+        "alt": "Echoes Beyond the Crystal game thumbnail"
+    }
+}

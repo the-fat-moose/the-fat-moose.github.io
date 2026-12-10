@@ -1,0 +1,23 @@
+{
+    "id": "bounty-runner",
+    "title": "Bounty Runner",
+    "role": "Player & Systems Programmer",
+    "year": "2024",
+    "description": "A first-person PvE shooter centered around escorting a caged creature while fighting robotic enemies, featuring player gameplay systems and cross-scene data management.",
+    "thumbnail": {
+        "src": "../assets/images/projects/bounty-runner.png",
+        "alt": "Bounty Runner promotional artwork"
+    },
+    "technologies": [
+        "Unity",
+        "C#",
+        "Gameplay Programming",
+        "Systems Programming",
+        "Game Jam"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/bounty-runner.png",
+        "alt": "Bounty Runner promotional artwork"
+    }
+}

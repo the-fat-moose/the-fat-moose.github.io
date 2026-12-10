@@ -2028,6 +2028,16 @@ video {
     background-color: var(--color-background);
 }
 
+/* Displays embedded gameplay trailers using the same
+   widescreen aspect ratio as featured project images. */
+.project-hero-media iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    background-color: var(--color-background);
+}
+
 /* Displays a descriptive caption underneath the hero media. */
 .project-hero-media figcaption {
     padding: var(--spacing-md);
@@ -2155,23 +2165,37 @@ video {
     line-height: 1.4;
 }
 
-/* Restores bullet points for lists within written case
-   study content without affecting technology tags or
-   other shared website components. */
-.project-overview-content ul,
-.project-contributions-content ul,
-.project-technical-content ul,
-.project-challenges-content ul {
+/* Applies consistent spacing and indentation to both
+   unordered and ordered lists within written case study sections. */
+.project-overview-content :is(ul, ol),
+.project-contributions-content :is(ul, ol),
+.project-technical-content :is(ul, ol),
+.project-challenges-content :is(ul, ol) {
     display: flex;
     flex-direction: column;
 
     gap: var(--spacing-sm);
     padding-left: var(--spacing-lg);
-
-    list-style: disc;
 }
 
-/* Uses the website accent color for bullet markers. */
+/* Displays bullet markers for unordered lists. */
+.project-overview-content ul,
+.project-contributions-content ul,
+.project-technical-content ul,
+.project-challenges-content ul {
+    list-style-type: disc;
+}
+
+/* Displays numerical markers for ordered lists. */
+.project-overview-content ol,
+.project-contributions-content ol,
+.project-technical-content ol,
+.project-challenges-content ol {
+    list-style-type: decimal;
+}
+
+/* Applies the primary accent color to bullet points
+   and numerical list markers. */
 .project-overview-content li::marker,
 .project-contributions-content li::marker,
 .project-technical-content li::marker,
@@ -2184,6 +2208,12 @@ video {
 .project-detail-section strong {
     color: var(--color-text-primary);
     font-weight: 600;
+}
+
+/* Preserves italic emphasis within dynamically generated
+   paragraphs, headings, and list items. */
+.project-detail-section em {
+    font-style: italic;
 }
 
 /* ----------------------------------------------------------
@@ -2551,6 +2581,134 @@ video {
    animated hover effects of interactive buttons. */
 .project-detail .button:disabled:hover {
     transform: none;
+}
+
+/* ==========================================================
+   PROJECT LOADING AND ERROR STATES
+   ========================================================== */
+
+/* Shared container for project loading and error messages. */
+.project-state-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-3xl) var(--spacing-xl);
+    margin-bottom: var(--spacing-2xl);
+    min-height: 280px;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-card-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+/* Ensures hidden panels remain hidden despite flexbox styling. */
+.project-state-panel[hidden] {
+    display: none;
+}
+
+/* Shared heading for loading and error states. */
+.project-state-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-text-primary);
+}
+
+/* Shared description explaining the current page state. */
+.project-state-description {
+    max-width: 55ch;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+
+/* Adds separation between the error description and return button. */
+.project-state-panel .button {
+    margin-top: var(--spacing-sm);
+}
+
+/* ==========================================================
+   PROJECT LOADING INDICATOR
+   ========================================================== */
+
+/* Creates a circular loading indicator using CSS borders. */
+.project-loading-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--color-card-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: project-spinner-rotation 0.8s linear infinite;
+}
+
+/* Rotates the loading indicator continuously. */
+@keyframes project-spinner-rotation {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ==========================================================
+   PROJECT ERROR ICON
+   ========================================================== */
+
+/* Creates a decorative container for the error state icon. */
+.project-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background-color: var(--color-tag-surface);
+    border: 1px solid var(--color-tag-border);
+    border-radius: var(--radius-lg);
+    color: var(--color-accent-soft);
+}
+
+/* Establishes consistent dimensions for the error SVG. */
+.project-state-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+
+/* ----------------------------------------------------------
+   PROJECT NAVIGATION AND ACCESSIBLE STATUS ANNOUNCEMENTS
+   ---------------------------------------------------------- */
+
+/* Provides spacing above the project navigation without
+   duplicating the project introduction's vertical padding. */
+.project-navigation {
+    padding-top: var(--spacing-xl);
+}
+
+/* Removes unnecessary bottom spacing from the back link
+   now that it occupies an independent navigation container. */
+.project-navigation .project-back-link {
+    margin-bottom: 0;
+}
+
+/* Visually hides the status announcement while keeping it
+   available to screen readers and assistive technologies.
+
+   Using display: none or visibility: hidden would prevent
+   assistive technologies from accessing the announcement. */
+.project-status-announcement {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
 }
 
 
@@ -3095,6 +3253,24 @@ video {
     .gallery-dialog-image {
         max-height: 65vh;
     }
+
+    /* Reduces project state panel spacing on smaller screens. */
+    .project-state-panel {
+        min-height: 240px;
+        padding: var(--spacing-2xl) var(--spacing-lg);
+        gap: var(--spacing-md);
+    }
+
+    /* Reduces the state heading size for smaller displays. */
+    .project-state-title {
+        font-size: 1.25rem;
+    }
+
+    /* Slightly reduces the loading indicator dimensions. */
+    .project-loading-spinner {
+        width: 40px;
+        height: 40px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -3180,6 +3356,16 @@ video {
     .gallery-dialog-caption {
         font-size: 0.875rem;
     }
+
+    /* Reduces horizontal padding on narrow mobile displays. */
+    .project-state-panel {
+        padding: var(--spacing-xl) var(--spacing-md);
+    }
+
+    /* Allows the return button to occupy the available width. */
+    .project-state-panel .button {
+        width: 100%;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3194,5 +3380,10 @@ video {
     *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+
+    /* Disables spinner rotation for visitors who prefer reduced motion. */
+    .project-loading-spinner {
+        animation: none;
     }
 }

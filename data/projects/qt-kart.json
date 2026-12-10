@@ -1,0 +1,22 @@
+{
+    "id": "qt-kart",
+    "title": "QT Kart",
+    "role": "Lead Programmer",
+    "year": "2022",
+    "description": "A kart racing game featuring custom driving and drifting mechanics, checkpoint-based lap tracking, and race progression systems.",
+    "thumbnail": {
+        "src": "../assets/images/projects/qt-kart.png",
+        "alt": "QT Kart main menu featuring the title and kart"
+    },
+    "technologies": [
+        "Unity",
+        "C#",
+        "Gameplay Programming",
+        "Vehicle Mechanics"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/qt-kart.png",
+        "alt": "QT Kart main menu featuring the title and kart"
+    }
+}

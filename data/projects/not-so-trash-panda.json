@@ -1,0 +1,21 @@
+{
+    "id": "not-so-trash-panda",
+    "title": "Not So Trash Panda",
+    "role": "Lead Programmer",
+    "year": "2024",
+    "description": "An objective-driven sandbox game developed as an associate degree capstone, featuring player movement, camera controls, and interactive objective systems.",
+    "thumbnail": {
+        "src": "../assets/images/projects/not-so-trash-panda.png",
+        "alt": "Not So Trash Panda promotional artwork"
+    },
+    "technologies": [
+        "Unity",
+        "C#",
+        "Gameplay Programming"
+    ],
+    "hero": {
+        "type": "image",
+        "src": "../assets/images/projects/not-so-trash-panda.png",
+        "alt": "Not So Trash Panda promotional artwork"
+    }
+}

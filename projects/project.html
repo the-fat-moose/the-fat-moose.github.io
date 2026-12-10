@@ -1,0 +1,551 @@
+<!-- PROJECT SHOWCASE: Shared data-driven individual project page template. -->
+<!DOCTYPE html>
+
+<!-- Defines the root HTML element and specifies English as the document language. -->
+<html lang="en">
+
+<!-- Contains document metadata and references to external resources. -->
+<head>
+
+    <!-- Sets the character encoding to support standard and special characters. -->
+    <meta charset="UTF-8">
+
+    <!-- Allows the website to scale correctly on mobile devices. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Default description; the project loader updates it after loading JSON. -->
+    <meta name="description" content="Explore game development and software engineering projects by Shelby Leggott.">
+
+    <!-- Identifies the current page in the browser tab. -->
+    <title>Project Showcase | Shelby Leggott</title>
+
+    <!-- Links the shared CSS stylesheet responsible for website styling. -->
+    <link rel="stylesheet" href="../css/style.css">
+
+    <!-- Links the shared JavaScript file.
+         The defer attribute ensures the HTML is parsed before execution. -->
+    <script src="../js/main.js" defer></script>
+
+    <!-- Loads project-specific information from JSON files
+        and dynamically populates the shared project template.
+
+        This script executes after main.js so it can reuse
+        existing shared website functionality. -->
+    <script src="../js/project-loader.js" defer></script>
+
+    <!-- The project-specific loader will be linked here once implemented. -->
+
+</head>
+
+<!-- Contains all visible content displayed on the webpage. -->
+<body>
+
+    <!-- ======================================================
+         WEBSITE HEADER AND NAVIGATION
+         ====================================================== -->
+
+    <!-- Contains the website branding and primary navigation.
+         CSS keeps this header visible while scrolling. -->
+    <header class="site-header">
+
+        <!-- Limits the content width and arranges the branding
+             and navigation using Flexbox. -->
+        <div class="container header-container">
+
+            <!-- Clickable branding that returns visitors to the homepage.
+
+                 Span elements allow individual portions of text
+                 to receive their own CSS styling. -->
+            <a href="../index.html" class="site-brand">
+                <span class="brand-name">Shelby Leggott<span class="brand-accent">.</span></span>
+                <span class="brand-alias">TheFatMoose</span>
+            </a>
+
+            <!-- Identifies the primary navigation section.
+                 aria-label provides a description for screen readers. -->
+            <nav class="site-nav" aria-label="Main navigation">
+
+                <!-- An unordered list groups the navigation links. -->
+                <ul class="nav-list">
+
+                    <!-- Links back to the homepage. -->
+                    <li>
+                        <a href="../index.html" class="nav-link">Home</a>
+                    </li>
+
+                    <!-- The active class highlights the current page.
+                        aria-current communicates this to assistive technologies. -->
+                    <li>
+                        <a href="../projects.html" class="nav-link active" aria-current="location">Projects</a>
+                    </li>
+
+                    <!-- Links to the professional background page. -->
+                    <li>
+                        <a href="../about.html" class="nav-link">About</a>
+                    </li>
+
+                    <!-- Links to the downloadable resumes page. -->
+                    <li>
+                        <a href="../resumes.html" class="nav-link">Resumes</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- ======================================================
+         MAIN PAGE CONTENT
+         ====================================================== -->
+
+    <!-- Contains the primary content of the current webpage.
+
+         The site-main class allows this section to occupy
+         the remaining space between the header and footer. -->
+    <main class="site-main project-detail">
+
+        <!-- PROJECT NAVIGATION AND PAGE STATES:
+             Remains accessible regardless of the current loading state. -->
+        <div class="project-navigation">
+            <div class="container">
+                <!-- Returns visitors to the project directory. -->
+                <a href="../projects.html" class="project-back-link">&larr; Back to Projects</a>
+
+                <!-- Announces page state changes to assistive technology
+                    without displaying redundant status messages visually.
+
+                    The aria-atomic attribute ensures the complete status
+                    message is announced whenever its content changes. -->
+                <p class="project-status-announcement" id="project-status" role="status" aria-live="polite" aria-atomic="true"></p>
+                <noscript><p>JavaScript is required to display this project. Please enable JavaScript or return to the Projects directory.</p></noscript>
+
+                <!-- ======================================================
+                    PROJECT LOADING STATE
+                    Displayed while project information is being retrieved.
+                    ====================================================== -->
+
+                <div class="project-state-panel" id="project-loading-state" hidden>
+
+                    <!-- Decorative animated loading indicator. -->
+                    <div class="project-loading-spinner" aria-hidden="true"></div>
+
+                    <!-- Loading state heading. -->
+                    <h2 class="project-state-title">Loading Project...</h2>
+
+                    <!-- Explains the current loading operation to the visitor. -->
+                    <p class="project-state-description">
+                        Retrieving project information.
+                    </p>
+
+                </div>
+
+
+                <!-- ======================================================
+                    PROJECT ERROR STATE
+                    Displayed when the requested project cannot be loaded.
+                    ====================================================== -->
+
+                <div class="project-state-panel" id="project-error-state" hidden>
+
+                    <!-- Decorative error icon. -->
+                    <div class="project-state-icon" aria-hidden="true">
+
+                        <svg viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 8v4"></path>
+                            <path d="M12 16h.01"></path>
+
+                        </svg>
+
+                    </div>
+
+                    <!-- Error state heading. -->
+                    <h2 class="project-state-title">Project Unavailable</h2>
+
+                    <!-- Provides a visitor-friendly explanation of the error. -->
+                    <p class="project-state-description">
+                        The requested project could not be loaded.
+                        Please return to the project directory and select
+                        another project.
+                    </p>
+
+                    <!-- Allows visitors to return to the project directory. -->
+                    <a href="../projects.html" class="button button-primary">
+                        Return to Projects
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ======================================================
+             DYNAMIC PROJECT CONTENT
+             ====================================================== -->
+
+        <!-- Groups all project-specific sections so the page state
+             manager can control their visibility collectively.
+             Optional sections retain their independent hidden attributes. -->
+        <div id="project-content" hidden>
+
+            <!-- PROJECT INTRODUCTION: Displays core project information. -->
+            <section class="page-intro" aria-labelledby="page-title">
+                <div class="container">
+                    <div class="section-heading">
+                        <p class="section-label">Project Showcase</p>
+
+                        <!-- Updates only the project name, preserving the accent. -->
+                        <h1 id="page-title"><span id="project-title">Loading Project</span><span class="text-accent">.</span></h1>
+
+                        <!-- Combines the role and year from the JSON file. -->
+                        <p class="project-metadata" id="project-metadata"></p>
+
+                        <!-- Displays the project's short description. -->
+                        <p class="section-description" id="project-description"></p>
+
+                        <!-- The loader creates one list item per technology. -->
+                        <ul class="project-tags" id="project-technologies" aria-label="Project technologies"></ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECT HERO: The loader creates an image or video and caption.
+                 Hidden until valid media is available. -->
+            <section class="project-hero" id="project-hero" aria-label="Project hero media" hidden>
+                <div class="container">
+                    <figure class="project-hero-media" id="project-hero-media"></figure>
+                </div>
+            </section>
+
+            <!-- PROJECT FACTS: Generates a description list of fact cards, each containing a label and value.
+                 The loader reveals this section only when it contains data. -->
+            <section class="project-detail-section" id="project-facts-section" aria-labelledby="project-facts-title" hidden>
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="project-facts-title">Project Facts<span class="text-accent">.</span></h2>
+                    </div>
+                    <dl class="project-facts-grid" id="project-facts-content"></dl>
+                </div>
+            </section>
+
+            <!-- PROJECT OVERVIEW: Renders the overview content blocks in their JSON order.
+                 The loader reveals this section only when it contains data. -->
+            <section class="project-detail-section" id="project-overview-section" aria-labelledby="project-overview-title" hidden>
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="project-overview-title">Project Overview<span class="text-accent">.</span></h2>
+                    </div>
+                    <div class="project-overview-content" id="project-overview-content"></div>
+                </div>
+            </section>
+
+            <!-- MY CONTRIBUTIONS: Renders personal contributions using the shared content block renderer.
+                 The loader reveals this section only when it contains data. -->
+            <section class="project-detail-section" id="project-contributions-section" aria-labelledby="project-contributions-title" hidden>
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="project-contributions-title">My Contributions<span class="text-accent">.</span></h2>
+                    </div>
+                    <div class="project-contributions-content" id="project-contributions-content"></div>
+                </div>
+            </section>
+
+            <!-- TECHNICAL HIGHLIGHTS: Renders technical explanations, headings, and lists.
+                 The loader reveals this section only when it contains data. -->
+            <section class="project-detail-section" id="project-technical-section" aria-labelledby="project-technical-title" hidden>
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="project-technical-title">Technical Highlights<span class="text-accent">.</span></h2>
+                    </div>
+                    <div class="project-technical-content" id="project-technical-content"></div>
+                </div>
+            </section>
+
+            <!-- CHALLENGES &AMP; SOLUTIONS: Renders development challenges and their solutions.
+                 The loader reveals this section only when it contains data. -->
+            <section class="project-detail-section" id="project-challenges-section" aria-labelledby="project-challenges-title" hidden>
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="project-challenges-title">Challenges &amp; Solutions<span class="text-accent">.</span></h2>
+                    </div>
+                    <div class="project-challenges-content" id="project-challenges-content"></div>
+                </div>
+            </section>
+
+            <!-- PROJECT GALLERY: Generates accessible image buttons and captions inside the gallery grid.
+                 The loader reveals this section only when it contains data. -->
+            <section class="project-detail-section" id="project-gallery-section" aria-labelledby="project-gallery-title" hidden>
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="project-gallery-title">Project Gallery<span class="text-accent">.</span></h2>
+                    </div>
+                    <!-- Preserves the existing gallery wrapper and responsive grid. -->
+                    <div class="project-gallery-content">
+                        <div class="project-gallery-grid" id="project-gallery-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROJECT DOCUMENTATION: Generates document cards with download and view actions.
+                 The loader reveals this section only when it contains data. -->
+            <section class="project-detail-section" id="project-documentation-section" aria-labelledby="project-documentation-title" hidden>
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="project-documentation-title">Project Documentation<span class="text-accent">.</span></h2>
+                    </div>
+                    <div class="project-documentation-content resumes-grid" id="project-documentation-content"></div>
+                </div>
+            </section>
+
+            <!-- PROJECT LINKS: Generates external resource cards with appropriate icons and actions.
+                 The loader reveals this section only when it contains data. -->
+            <section class="project-detail-section" id="project-links-section" aria-labelledby="project-links-title" hidden>
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="project-links-title">Project Links<span class="text-accent">.</span></h2>
+                    </div>
+                    <div class="project-links-content" id="project-links-content"></div>
+                </div>
+            </section>
+
+        </div> <!-- End of dynamic project content. -->
+
+        <!-- ======================================================
+            CONTACT CALL TO ACTION SECTION
+            ====================================================== -->
+
+        <!-- Encourages visitors to initiate professional contact
+            after exploring the project's case study. -->
+        <section class="contact-section" aria-labelledby="contact-title">
+
+            <!-- Maintains consistent alignment with other page sections. -->
+            <div class="container">
+
+                <!-- Reuses the shared contact panel styling from
+                    the homepage, About page, and Resumes page. -->
+                <div class="contact-panel">
+
+                    <!-- Reuses the shared section label styling. -->
+                    <p class="section-label">Get in Touch</p>
+
+                    <!-- Identifies the primary heading of the contact section. -->
+                    <h2 id="contact-title">
+                        Let's Connect<span class="text-accent">.</span>
+                    </h2>
+
+                    <!-- Communicates my professional interests and
+                        willingness to connect with other developers. -->
+                    <p class="contact-description">
+                        I'm always interested in new opportunities,
+                        collaborative projects, and connecting with others
+                        in game development and software engineering.
+                    </p>
+
+                    <!-- Communicates my location and relocation flexibility. -->
+                    <p class="contact-location">
+                        Based in North Carolina &middot; Open to relocation
+                    </p>
+
+                    <!-- Groups the primary professional calls to action. -->
+                    <div class="contact-actions">
+
+                        <!-- Directs visitors toward the dedicated resumes page.
+
+                            The ../ prefix navigates out of the projects
+                            directory and into the website's root directory. -->
+                        <a href="../resumes.html" class="button button-primary">
+                            View My Resumes
+                        </a>
+
+                        <!-- Opens the visitor's default email application. -->
+                        <a href="mailto:shelby.leggott@gmail.com" class="button button-secondary">
+                            Contact Me
+                        </a>
+
+                        <!-- Opens my LinkedIn profile in a separate browser tab.
+
+                            The rel attribute provides additional security
+                            and privacy when opening external websites. -->
+                        <a href="https://www.linkedin.com/in/shelby-leggott/" class="button button-secondary" target="_blank" rel="noopener noreferrer">
+                            Connect on LinkedIn
+                        </a>
+
+                    </div>
+
+                    <!-- Provides an alternative contact method for visitors
+                        without a configured default email application. -->
+                    <div class="contact-email">
+
+                        <!-- Displays the email address as selectable text.
+
+                            The existing JavaScript uses this ID to retrieve
+                            the email address for clipboard operations. -->
+                        <span id="contact-email-address">
+                            shelby.leggott@gmail.com
+                        </span>
+
+                        <!-- Reuses the existing JavaScript clipboard functionality. -->
+                        <button type="button" id="copy-email-button" class="copy-button">
+                            Copy Email
+                        </button>
+
+                    </div>
+
+                    <!-- Communicates clipboard operation results to visitors
+                        and announces updates to assistive technologies. -->
+                    <p id="copy-email-status" class="copy-status" aria-live="polite"></p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- ======================================================
+         WEBSITE FOOTER
+         ====================================================== -->
+
+    <!-- Contains professional links, copyright information,
+         and website development credits. -->
+    <footer class="site-footer">
+
+        <!-- Maintains consistent alignment with the rest of the website. -->
+        <div class="container">
+
+            <!-- Arranges the branding and professional links
+                 into separate sections using Flexbox. -->
+            <div class="footer-content">
+
+                <!-- FOOTER BRANDING -->
+
+                <!-- Contains professional identification and branding. -->
+                <div class="footer-brand">
+
+                    <!-- Reuses the header branding classes to maintain
+                         a consistent appearance throughout the website. -->
+                    <a href="../index.html" class="site-brand">
+                        <span class="brand-name">Shelby Leggott<span class="brand-accent">.</span></span>
+                        <span class="brand-alias">TheFatMoose</span>
+                    </a>
+
+                    <!-- Brief description of professional roles. -->
+                    <p class="footer-tagline">
+                        Game Developer | Software Developer
+                    </p>
+
+                </div>
+
+
+                <!-- PROFESSIONAL LINKS -->
+
+                <!-- Groups external professional profiles. -->
+                <div class="footer-connect">
+
+                    <!-- Heading identifying the professional links section. -->
+                    <h2 class="footer-heading">Connect</h2>
+
+                    <!-- External links use target="_blank" to open
+                         their destinations in a new browser tab.
+
+                         rel="noopener noreferrer" prevents external
+                         websites from accessing the original browser
+                         window and suppresses referrer information. -->
+                    <ul class="footer-links">
+
+                        <!-- Professional GitHub profile. -->
+                        <li>
+                            <a href="https://github.com/the-fat-moose" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        </li>
+
+                        <!-- Professional LinkedIn profile. -->
+                        <li>
+                            <a href="https://www.linkedin.com/in/shelby-leggott/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        </li>
+
+                        <!-- Professional YouTube channel. -->
+                        <li>
+                            <a href="https://www.youtube.com/@TheFatMooseDev" target="_blank" rel="noopener noreferrer">YouTube</a>
+                        </li>
+
+                        <!-- itch.io game development profile. -->
+                        <li>
+                            <a href="https://slleggott.itch.io/" target="_blank" rel="noopener noreferrer">itch.io</a>
+                        </li>
+
+                        <!-- The mailto protocol opens the visitor's
+                             default email application with the
+                             recipient address already populated. -->
+                        <li>
+                            <a href="mailto:shelby.leggott@gmail.com">Email</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- COPYRIGHT AND DEVELOPMENT CREDITS -->
+
+            <!-- Contains supplementary footer information. -->
+            <div class="footer-bottom">
+
+                <!-- The &copy; HTML entity displays the copyright symbol.
+
+                     JavaScript locates the copyright-year element
+                     using its unique ID and updates its displayed
+                     value to the current calendar year. -->
+                <p>&copy; <span id="copyright-year">2026</span> Shelby Leggott. All rights reserved.</p>
+
+                <!-- Identifies the technologies used to build the website. -->
+                <p>Built with HTML, CSS, and JavaScript.</p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- ======================================================
+        PROJECT GALLERY IMAGE PREVIEW
+        ====================================================== -->
+
+    <!-- Displays an enlarged gallery image above the webpage.
+
+        The native dialog element provides modal behavior,
+        keyboard accessibility, and Escape-to-close functionality. -->
+    <dialog class="gallery-dialog" id="gallery-dialog" aria-label="Enlarged project image">
+
+        <!-- Contains the enlarged image and its associated controls. -->
+        <div class="gallery-dialog-content">
+
+            <!-- Closes the enlarged image preview. -->
+            <button type="button" class="gallery-dialog-close" id="gallery-dialog-close" aria-label="Close image preview">
+                &times;
+            </button>
+
+            <!-- JavaScript assigns the selected image source
+                and alternative text when the dialog opens. -->
+            <img class="gallery-dialog-image" id="gallery-dialog-image" alt="">
+
+            <!-- JavaScript displays the selected image's caption. -->
+            <p class="gallery-dialog-caption" id="gallery-dialog-caption"></p>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>
